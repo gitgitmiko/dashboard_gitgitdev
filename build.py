@@ -5,7 +5,7 @@
 
 Inputs:  site.json, products/<slug>/product.json (+ assets/, pages/), static/
 Outputs: dist/static/theme.css, dist/.well-known/security.txt, dist/index.html, dist/<slug>/index.html, dist/<slug>/privacy/index.html, dist/<slug>/<page>/index.html,
-         dist/privacy/index.html, dist/app-ads.txt, dist/robots.txt, dist/sitemap.xml, dist/404.html
+         dist/privacy/index.html, dist/app-ads.txt, dist/ads.txt, dist/robots.txt, dist/sitemap.xml, dist/404.html
 """
 import datetime
 import hashlib
@@ -86,6 +86,8 @@ def page(site, title, description, body, path, theme=None, image=None, active=No
     url = path if path.startswith("https://") else home + path
     og_image = f'<meta property="og:image" content="{esc(site["base_url"].rstrip("/") + (image or "/static/og-image.jpg"))}">'
     year = datetime.date.today().year
+    # AdSense ownership check by meta tag: keeps the site free of scripts (strict CSP).
+    adsense_meta = f'<meta name="google-adsense-account" content="{esc(site["adsense_client"])}">\n' if site.get("adsense_client") else ""
     return f"""<!doctype html>
 <html lang="id">
 <head>
@@ -93,7 +95,7 @@ def page(site, title, description, body, path, theme=None, image=None, active=No
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
-<link rel="canonical" href="{esc(url)}">
+{adsense_meta}<link rel="canonical" href="{esc(url)}">
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{esc(url)}">
@@ -381,6 +383,8 @@ def main():
             write(f'{p["slug"]}/{name}/index.html', custom_page(site, p, name, title, body))
             urls.append(purl(site, p, f"{name}/"))
     write("app-ads.txt", "\n".join(site.get("app_ads_txt", [])) + "\n")
+    if site.get("adsense_client"):  # same Google seller line covers AdSense on the web
+        write("ads.txt", f"google.com, {site['adsense_client'].removeprefix('ca-')}, DIRECT, f08c47fec0942fa0\n")
     # <sub>.gitgitdev.my.id -> product folder, read by serve.py ("subdomain" in product.json)
     write("subdomains.json", json.dumps({p["subdomain"]: p["slug"] for p in products if p.get("subdomain")}))
     base = site["base_url"].rstrip("/")
