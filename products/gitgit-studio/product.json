@@ -47,5 +47,6 @@
       "Momen kaget dengan zoom kamera"
     ]
   ],
-  "subdomain": "studio"
+  "subdomain": "studio",
+  "hidden": true
 }

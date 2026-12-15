@@ -10,7 +10,7 @@ Isi `"subdomain"` di `product.json` (mis. `"valoid"`) supaya produk juga tampil 
 dengan halaman-halamannya di root (`/`, `/privacy/`, `/terms/`). `build.py` menulis `dist/subdomains.json` dan `serve.py`
 membacanya; alamat lama `/<slug>/...` di domain utama tetap jalan (sudah dipakai di Play Console). Untuk subdomain baru,
 tambahkan juga hostname-nya di `~/.cloudflared/config.yml` (ke `127.0.0.1:8796`) dan CNAME `<subdomain>` ke tunnel di
-zona gitgitdev.my.id. Sekarang: `studio` (GitGit Studio), `valoid`, `dumplingwitch`.
+zona gitgitdev.my.id. Sekarang: `studio` (GitGit Studio, disembunyikan), `valoid`, `dumplingwitch`.
 
 `"status": "internal"` dengan `"kind": "tool"` untuk alat web yang tidak ada di Google Play (tanpa tombol Play Store).
 
