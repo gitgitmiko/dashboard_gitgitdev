@@ -1,0 +1,59 @@
+{
+  "name": "Fill & Sign",
+  "kind": "tool",
+  "order": 10,
+  "status": "web",
+  "web_url": "https://sign.gitgitdev.my.id/",
+  "privacy_url": "https://sign.gitgitdev.my.id/privacy.html",
+  "package": "",
+  "play_url": "",
+  "tagline": "Tanda tangani dokumen PDF langsung di browser: upload, tempel tanda tangan, lalu unduh. Gratis, tanpa instal aplikasi.",
+  "genre": "Tanda tangan digital PDF",
+  "platform": "Web (semua browser, HP dan komputer)",
+  "accent": "#818cf8",
+  "accent_2": "#c084fc",
+  "description": [
+    "Fill & Sign membantu Anda menandatangani surat, kontrak, formulir, atau dokumen PDF lainnya tanpa perlu mencetak dan memindai. Buka dokumen, gambar tanda tangan dengan mouse, jari, atau stylus, tempelkan di halaman mana pun, lalu unduh PDF yang sudah ditandatangani.",
+    "Dokumen Anda diproses langsung di browser dan tidak pernah diunggah ke server. Login dengan Google bersifat opsional: tanpa login, tanda tangan hanya dipakai sekali; dengan login, tanda tangan tersimpan di akun Anda dan bisa dipakai lagi kapan saja."
+  ],
+  "features": [
+    [
+      "Upload PDF",
+      "Pilih file atau seret ke halaman. Semua halaman dokumen langsung tampil."
+    ],
+    [
+      "Gambar tanda tangan",
+      "Pakai mouse, jari, atau stylus, dengan pilihan tinta hitam, biru, atau merah."
+    ],
+    [
+      "Seret & tempel",
+      "Seret tanda tangan ke posisi yang tepat, ubah ukurannya, dan tempel di beberapa halaman sekaligus."
+    ],
+    [
+      "Tersimpan di akun",
+      "Login dengan Google untuk menyimpan tanda tangan dan memakainya lagi di dokumen berikutnya."
+    ],
+    [
+      "Dokumen tetap privat",
+      "PDF diproses di perangkat Anda, tidak dikirim ke server mana pun."
+    ],
+    [
+      "Tanpa instal",
+      "Berjalan di browser HP maupun komputer. Hasilnya PDF standar yang bisa dibuka di mana saja."
+    ]
+  ],
+  "screenshots": [
+    [
+      "01.webp",
+      "Upload dokumen PDF"
+    ],
+    [
+      "02.webp",
+      "Gambar tanda tangan"
+    ],
+    [
+      "03.webp",
+      "Tempel tanda tangan di halaman"
+    ]
+  ]
+}

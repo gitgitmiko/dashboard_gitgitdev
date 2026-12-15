@@ -21,8 +21,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
 KIND_LABEL = {"game": "Game", "app": "Aplikasi", "tool": "Alat web"}
 STATUS_LABEL = {"live": "Tersedia di Google Play", "coming_soon": "Segera di Google Play", "testing": "Uji coba tertutup",
-                "internal": "Alat internal GitgitDev"}
-STATUS_SHORT = {"live": "Tersedia", "coming_soon": "Segera hadir", "testing": "Uji coba tertutup", "internal": "Alat internal"}
+                "internal": "Alat internal GitgitDev", "web": "Gratis di web"}
+STATUS_SHORT = {"live": "Tersedia", "coming_soon": "Segera hadir", "testing": "Uji coba tertutup", "internal": "Alat internal", "web": "Gratis"}
 HEX_COLOR = re.compile(r"#[0-9a-fA-F]{6}")
 
 
@@ -139,6 +139,9 @@ def email_link(site, subject=""):
 
 def play_button(product):
     label = STATUS_LABEL.get(product["status"], STATUS_LABEL["coming_soon"])
+    if product.get("web_url"):  # public web tool on its own site: button opens it
+        return (f'<a class="btn store" href="{esc(product["web_url"])}" rel="noopener">'
+                f'<span><small>{esc(label)}</small>Buka {esc(product["name"])}</span></a>')
     if product["status"] == "internal":  # a web tool, not on Google Play: no store button
         return f'<span class="btn store disabled"><span><small>Web</small>{esc(label)}</span></span>'
     if product.get("play_url") and product["status"] == "live":
@@ -157,6 +160,11 @@ def purl(site, p, rest=""):
     if p.get("subdomain"):
         return f'https://{p["subdomain"]}.{urllib.parse.urlsplit(site["base_url"]).netloc}/{rest}'
     return f'/{p["slug"]}/{rest}'
+
+
+def privacy_href(site, p):
+    """A product with its own site links to that site's policy instead of the generated one."""
+    return p.get("privacy_url") or purl(site, p, "privacy/")
 
 
 def asset(product, name):
@@ -268,7 +276,7 @@ def product_page(site, p, pages=()):
   <p class="eyebrow">{esc(KIND_LABEL.get(p["kind"], p["kind"]))} <span class="dot">&middot;</span> {esc(STATUS_SHORT.get(p["status"], ""))}</p>
   <h1>{esc(p["name"])}</h1>
   <p class="lead">{esc(p["tagline"])}</p>
-  <div class="actions center">{play_button(p)}<a class="btn ghost" href="{esc(purl(site, p, "privacy/"))}">Kebijakan privasi</a></div>
+  <div class="actions center">{play_button(p)}<a class="btn ghost" href="{esc(privacy_href(site, p))}">Kebijakan privasi</a></div>
 </section>
 <section class="section narrow about">{description}</section>
 <section class="section">
@@ -280,7 +288,7 @@ def product_page(site, p, pages=()):
 <section class="section narrow panel">
   <h2>Info aplikasi</h2>
   <dl class="facts">{facts_html}</dl>
-  <div class="actions"><a class="btn ghost" href="{esc(purl(site, p, "privacy/"))}">Kebijakan privasi</a>{extra_links}</div>
+  <div class="actions"><a class="btn ghost" href="{esc(privacy_href(site, p))}">Kebijakan privasi</a>{extra_links}</div>
   <p>Bantuan dan laporan bug: {email_link(site, p["name"])}</p>
 </section>"""
     image = asset(p, "feature.webp") if feature_img else None
@@ -327,7 +335,7 @@ def privacy_page(site, p):
 
 
 def privacy_index(site, products):
-    items = "".join(f'<li><a href="{esc(purl(site, p, "privacy/"))}">{esc(p["name"])}</a></li>' for p in products)
+    items = "".join(f'<li><a href="{esc(privacy_href(site, p))}">{esc(p["name"])}</a></li>' for p in products)
     body = f"""
 <article class="section narrow legal">
 <h1>Privasi</h1>
@@ -376,7 +384,7 @@ def main():
         pages = load_pages(site, p)
         write(f'{p["slug"]}/index.html', product_page(site, p, pages))
         urls.append(purl(site, p))
-        if not any(name == "privacy" for name, _, _ in pages):
+        if not p.get("privacy_url") and not any(name == "privacy" for name, _, _ in pages):
             write(f'{p["slug"]}/privacy/index.html', privacy_page(site, p))
             urls.append(purl(site, p, "privacy/"))
         for name, title, body in pages:
