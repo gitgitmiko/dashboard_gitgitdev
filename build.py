@@ -401,7 +401,8 @@ def main():
           f"Preferred-Languages: id, en\nCanonical: {base}/.well-known/security.txt\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n")
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-          + "".join(f"  <url><loc>{base}{u}</loc></url>\n" for u in urls if u.startswith("/")) + "</urlset>\n")
+          # product subdomains are listed too: the Search Console domain property covers every subdomain
+          + "".join(f"  <url><loc>{esc(u if u.startswith('https://') else base + u)}</loc></url>\n" for u in urls) + "</urlset>\n")
     print(f"SITE_BUILD_OK {len(products)} produk -> {DIST}")
 
 
