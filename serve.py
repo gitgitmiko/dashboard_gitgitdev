@@ -18,8 +18,8 @@ DIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dist")
 ALLOWED_HOSTS = {"gitgitdev.my.id", "www.gitgitdev.my.id", "localhost", "127.0.0.1"}
 DOMAIN = "gitgitdev.my.id"
 # <sub>.gitgitdev.my.id -> product slug, from "subdomain" in each product.json (build.py writes dist/subdomains.json).
-# On a product's subdomain its pages sit at the root (/, /privacy/, /terms/); the /<slug>/ paths on the main domain
-# keep working, since app stores already link to them.
+# On a product's subdomain its pages sit at the root (/, /privacy/, /terms/). The old /<slug>/... paths (on any host)
+# get a 301 to the subdomain, since app stores still link to them; /<slug>/assets/ stays put (same-origin images, CSP).
 _subs = {"mtime": None, "map": {}}
 
 
@@ -67,20 +67,16 @@ class Handler(SimpleHTTPRequestHandler):
         url_path = urllib.parse.unquote(urllib.parse.urlsplit(self.path).path)
         if not url_path.startswith("/") or "\\" in url_path or "\x00" in url_path:
             return self.plain(HTTPStatus.BAD_REQUEST, b"Bad request")
+        parts = [part for part in url_path.split("/") if part]
+        moved = {s: sub_ for sub_, s in subdomains().items()}
+        if parts and parts[0] in moved and parts[1:2] != ["assets"]:
+            return self.redirect(f"https://{moved[parts[0]]}.{DOMAIN}", url_path[len(parts[0]) + 1:])
         if slug and not url_path.startswith(("/static/", f"/{slug}/")) and url_path not in ("/favicon.ico", "/robots.txt"):
             # serve the product folder at the subdomain's root
             url_path = f"/{slug}" + url_path
             self.path = urllib.parse.quote(url_path, safe="/-._~")
         if host.startswith("www."):
-            # Redirect only to our own domain, with a normalised path (no open redirect via //evil.example).
-            target = "/" + posixpath.normpath(url_path).lstrip("/")
-            if url_path.endswith("/") and not target.endswith("/"):
-                target += "/"
-            self.send_response(HTTPStatus.MOVED_PERMANENTLY)
-            self.send_header("Location", "https://" + host[4:] + urllib.parse.quote(target, safe="/-._~"))
-            self.send_header("Content-Length", "0")
-            self.end_headers()
-            return None
+            return self.redirect("https://" + host[4:], url_path)
         # Hide dotfiles and dot-directories, except the public /.well-known/ folder.
         parts = [part for part in url_path.split("/") if part]
         if any(part.startswith(".") for part in parts) and not (parts[0] == ".well-known" and len(parts) == 2 and parts[1] != ".."):
@@ -90,6 +86,17 @@ class Handler(SimpleHTTPRequestHandler):
         if not (real == DIST or real.startswith(DIST + os.sep)) or not os.path.exists(real):
             return self.not_found()
         return super().send_head()
+
+    def redirect(self, origin, url_path):
+        # Redirect only to our own hosts, with a normalised path (no open redirect via //evil.example).
+        target = "/" + posixpath.normpath(url_path or "/").lstrip("/")
+        if url_path.endswith("/") and not target.endswith("/"):
+            target += "/"
+        self.send_response(HTTPStatus.MOVED_PERMANENTLY)
+        self.send_header("Location", origin + urllib.parse.quote(target, safe="/-._~"))
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+        return None
 
     def plain(self, status, body):
         self.send_response(status)

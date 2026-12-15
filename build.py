@@ -82,7 +82,8 @@ def nav_link(href, label, active):
 def page(site, title, description, body, path, theme=None, image=None, active=None):
     # <!--email_off--> stops Cloudflare Email Obfuscation: it rewrites addresses to "[email protected]" and needs
     # a script to decode them, which the site's CSP (no scripts) blocks, so mailto: links would break.
-    url = site["base_url"].rstrip("/") + path
+    home = site["base_url"].rstrip("/")
+    url = path if path.startswith("https://") else home + path
     og_image = f'<meta property="og:image" content="{esc(site["base_url"].rstrip("/") + (image or "/static/og-image.jpg"))}">'
     year = datetime.date.today().year
     return f"""<!doctype html>
@@ -111,15 +112,15 @@ def page(site, title, description, body, path, theme=None, image=None, active=No
 <a class="skip" href="#main">Lewati ke konten</a>
 <header class="top">
   <div class="top-inner">
-    <a class="brand" href="/"><img src="/static/logo-mark.png" alt="" width="34" height="34"><span>{esc(site["name"])}</span></a>
-    <nav class="pills" aria-label="Navigasi utama">{nav_link("/", "Beranda", active == "home")}{nav_link("/#produk", "Produk", active == "product")}{nav_link("/privacy/", "Privasi", active == "privacy")}{nav_link("/#kontak", "Kontak", False)}</nav>
+    <a class="brand" href="{home}/"><img src="/static/logo-mark.png" alt="" width="34" height="34"><span>{esc(site["name"])}</span></a>
+    <nav class="pills" aria-label="Navigasi utama">{nav_link(home + "/", "Beranda", active == "home")}{nav_link(home + "/#produk", "Produk", active == "product")}{nav_link(home + "/privacy/", "Privasi", active == "privacy")}{nav_link(home + "/#kontak", "Kontak", False)}</nav>
   </div>
 </header>
 <main id="main">
 {body}
 </main>
 <footer class="foot">
-  <a class="brand" href="/"><img src="/static/logo-mark.png" alt="" width="28" height="28" loading="lazy"><span>{esc(site["name"])}</span></a>
+  <a class="brand" href="{home}/"><img src="/static/logo-mark.png" alt="" width="28" height="28" loading="lazy"><span>{esc(site["name"])}</span></a>
   <p>&copy; {year} {esc(site["name"])} &middot; <a href="mailto:{esc(site["contact_email"])}">{esc(site["contact_email"])}</a></p>
   <p class="small">Google Play dan logo Google Play adalah merek dagang Google LLC.</p>
 </footer>
@@ -149,6 +150,13 @@ def play_icon():
             '<path fill="currentColor" d="M4 2.8v18.4c0 .7.8 1.1 1.4.7l15.4-9.2c.6-.3.6-1.1 0-1.4L5.4 2.1C4.8 1.7 4 2.1 4 2.8z"/></svg>')
 
 
+def purl(site, p, rest=""):
+    """Public URL of a product page: https://<subdomain>.<domain>/<rest> when it has a subdomain, else /<slug>/<rest>."""
+    if p.get("subdomain"):
+        return f'https://{p["subdomain"]}.{urllib.parse.urlsplit(site["base_url"]).netloc}/{rest}'
+    return f'/{p["slug"]}/{rest}'
+
+
 def asset(product, name):
     # ?v=<hash isi file> supaya cache browser/Cloudflare langsung pindah ke gambar baru saat file diganti.
     path = os.path.join(ROOT, "products", product["slug"], "assets", name)
@@ -164,7 +172,7 @@ def home(site, products):
     for p in products:
         icon = asset(p, "icon.png") if os.path.isfile(os.path.join(ROOT, "products", p["slug"], "assets", "icon.png")) else "/static/logo-mark.png"
         cards.append(f"""
-  <a class="card theme-{esc(p["slug"])}" href="/{esc(p["slug"])}/">
+  <a class="card theme-{esc(p["slug"])}" href="{esc(purl(site, p))}">
     <img class="icon" src="{esc(icon)}" alt="" width="96" height="96" loading="lazy">
     <div>
       <p class="kicker">{esc(KIND_LABEL.get(p["kind"], p["kind"]))} <span class="dot">&middot;</span> {esc(STATUS_SHORT.get(p["status"], ""))}</p>
@@ -219,13 +227,13 @@ def load_pages(site, p):
 
 
 def custom_page(site, p, name, title, body):
-    return page(site, f'{title} — {p["name"]}', f'{title} {p["name"]}.', legal_wrap(p, body),
-                f'/{p["slug"]}/{name}/', p["slug"], active="product")
+    return page(site, f'{title} — {p["name"]}', f'{title} {p["name"]}.', legal_wrap(site, p, body),
+                purl(site, p, f"{name}/"), p["slug"], active="product")
 
 
-def legal_wrap(p, body):
-    return (f'<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Beranda</a><span aria-hidden="true">/</span>'
-            f'<a href="/{esc(p["slug"])}/">{esc(p["name"])}</a></nav>'
+def legal_wrap(site, p, body):
+    return (f'<nav class="crumbs" aria-label="Breadcrumb"><a href="{esc(site["base_url"].rstrip("/"))}/">Beranda</a><span aria-hidden="true">/</span>'
+            f'<a href="{esc(purl(site, p))}">{esc(p["name"])}</a></nav>'
             f'<article class="section narrow legal">{body}</article>')
 
 
@@ -241,7 +249,7 @@ def product_page(site, p, pages=()):
     feature_img = ""
     if os.path.isfile(os.path.join(ROOT, "products", p["slug"], "assets", "feature.webp")):
         feature_img = f'<img class="hero-art" src="{esc(asset(p, "feature.webp"))}" alt="" width="1024" height="500">'
-    extra_links = "".join(f'<a class="btn ghost" href="/{esc(p["slug"])}/{esc(name)}/">{esc(title)}</a>'
+    extra_links = "".join(f'<a class="btn ghost" href="{esc(purl(site, p, name + "/"))}">{esc(title)}</a>'
                           for name, title, _ in pages if name != "privacy")
     shots_html = f'''
 <section class="section">
@@ -258,7 +266,7 @@ def product_page(site, p, pages=()):
   <p class="eyebrow">{esc(KIND_LABEL.get(p["kind"], p["kind"]))} <span class="dot">&middot;</span> {esc(STATUS_SHORT.get(p["status"], ""))}</p>
   <h1>{esc(p["name"])}</h1>
   <p class="lead">{esc(p["tagline"])}</p>
-  <div class="actions center">{play_button(p)}<a class="btn ghost" href="/{esc(p["slug"])}/privacy/">Kebijakan privasi</a></div>
+  <div class="actions center">{play_button(p)}<a class="btn ghost" href="{esc(purl(site, p, "privacy/"))}">Kebijakan privasi</a></div>
 </section>
 <section class="section narrow about">{description}</section>
 <section class="section">
@@ -270,11 +278,11 @@ def product_page(site, p, pages=()):
 <section class="section narrow panel">
   <h2>Info aplikasi</h2>
   <dl class="facts">{facts_html}</dl>
-  <div class="actions"><a class="btn ghost" href="/{esc(p["slug"])}/privacy/">Kebijakan privasi</a>{extra_links}</div>
+  <div class="actions"><a class="btn ghost" href="{esc(purl(site, p, "privacy/"))}">Kebijakan privasi</a>{extra_links}</div>
   <p>Bantuan dan laporan bug: {email_link(site, p["name"])}</p>
 </section>"""
     image = asset(p, "feature.webp") if feature_img else None
-    return page(site, f'{p["name"]} — {site["name"]}', p["tagline"], body, f'/{p["slug"]}/',
+    return page(site, f'{p["name"]} — {site["name"]}', p["tagline"], body, purl(site, p),
                 p["slug"], image, active="product")
 
 
@@ -312,12 +320,12 @@ def privacy_page(site, p):
 <p><strong>Children.</strong> {name} is intended for users aged {age} and over. We do not knowingly collect personal data from children.</p>
 <p><strong>Changes.</strong> This policy may be updated; the latest version is always on this page.</p>
 </div>"""
-    return page(site, f'Kebijakan Privasi — {p["name"]}', f'Kebijakan privasi {p["name"]}.', legal_wrap(p, body),
-                f'/{p["slug"]}/privacy/', p["slug"], active="privacy")
+    return page(site, f'Kebijakan Privasi — {p["name"]}', f'Kebijakan privasi {p["name"]}.', legal_wrap(site, p, body),
+                purl(site, p, "privacy/"), p["slug"], active="privacy")
 
 
 def privacy_index(site, products):
-    items = "".join(f'<li><a href="/{esc(p["slug"])}/privacy/">{esc(p["name"])}</a></li>' for p in products)
+    items = "".join(f'<li><a href="{esc(purl(site, p, "privacy/"))}">{esc(p["name"])}</a></li>' for p in products)
     body = f"""
 <article class="section narrow legal">
 <h1>Privasi</h1>
@@ -365,13 +373,13 @@ def main():
             shutil.copytree(assets, os.path.join(DIST, p["slug"], "assets"))
         pages = load_pages(site, p)
         write(f'{p["slug"]}/index.html', product_page(site, p, pages))
-        urls.append(f'/{p["slug"]}/')
+        urls.append(purl(site, p))
         if not any(name == "privacy" for name, _, _ in pages):
             write(f'{p["slug"]}/privacy/index.html', privacy_page(site, p))
-            urls.append(f'/{p["slug"]}/privacy/')
+            urls.append(purl(site, p, "privacy/"))
         for name, title, body in pages:
             write(f'{p["slug"]}/{name}/index.html', custom_page(site, p, name, title, body))
-            urls.append(f'/{p["slug"]}/{name}/')
+            urls.append(purl(site, p, f"{name}/"))
     write("app-ads.txt", "\n".join(site.get("app_ads_txt", [])) + "\n")
     # <sub>.gitgitdev.my.id -> product folder, read by serve.py ("subdomain" in product.json)
     write("subdomains.json", json.dumps({p["subdomain"]: p["slug"] for p in products if p.get("subdomain")}))
@@ -381,7 +389,7 @@ def main():
           f"Preferred-Languages: id, en\nCanonical: {base}/.well-known/security.txt\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n")
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-          + "".join(f"  <url><loc>{base}{u}</loc></url>\n" for u in urls) + "</urlset>\n")
+          + "".join(f"  <url><loc>{base}{u}</loc></url>\n" for u in urls if u.startswith("/")) + "</urlset>\n")
     print(f"SITE_BUILD_OK {len(products)} produk -> {DIST}")
 
 
