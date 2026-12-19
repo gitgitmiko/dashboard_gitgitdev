@@ -3,9 +3,10 @@
 
     python3 build.py
 
-Inputs:  site.json, products/<slug>/product.json (+ assets/, pages/), static/
+Inputs:  site.json, products/<slug>/product.json (+ assets/, pages/), articles/*.html, pages/*.html, static/
 Outputs: dist/static/theme.css, dist/.well-known/security.txt, dist/index.html, dist/<slug>/index.html, dist/<slug>/privacy/index.html, dist/<slug>/<page>/index.html,
-         dist/privacy/index.html, dist/app-ads.txt, dist/ads.txt, dist/robots.txt, dist/sitemap.xml, dist/404.html
+         dist/privacy/index.html, dist/artikel/index.html, dist/artikel/<slug>/index.html, dist/<page>/index.html,
+         dist/app-ads.txt, dist/ads.txt, dist/robots.txt, dist/sitemap.xml, dist/404.html
 """
 import datetime
 import hashlib
@@ -24,6 +25,48 @@ STATUS_LABEL = {"live": "Tersedia di Google Play", "coming_soon": "Segera di Goo
                 "internal": "Alat internal GitgitDev", "web": "Gratis di web"}
 STATUS_SHORT = {"live": "Tersedia", "coming_soon": "Segera hadir", "testing": "Uji coba tertutup", "internal": "Alat internal", "web": "Gratis"}
 HEX_COLOR = re.compile(r"#[0-9a-fA-F]{6}")
+MONTHS = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"]
+
+
+def fmt_date(iso):
+    d = datetime.date.fromisoformat(iso)
+    return f"{d.day} {MONTHS[d.month - 1]} {d.year}"
+
+
+def read_fragment(path, required):
+    """An HTML fragment whose first lines are <!-- key: value --> comments; returns (meta, body)."""
+    with open(path, encoding="utf-8") as handle:
+        text = handle.read()
+    meta, rest = {}, text
+    while True:
+        match = re.match(r"\s*<!--\s*([a-z_]+):\s*(.*?)\s*-->", rest)
+        if not match:
+            break
+        meta[match.group(1)] = match.group(2)
+        rest = rest[match.end():]
+    for key in required:
+        if not meta.get(key):
+            sys.exit(f"{os.path.relpath(path, ROOT)}: baris <!-- {key}: ... --> wajib ada di atas")
+    return meta, rest
+
+
+def load_articles(products):
+    """articles/<slug>.html -> /artikel/<slug>/, newest first. product: is the slug of the product it is about."""
+    folder = os.path.join(ROOT, "articles")
+    known = {p["slug"] for p in products}
+    articles = []
+    for filename in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        slug, ext = os.path.splitext(filename)
+        if ext != ".html":
+            continue
+        meta, body = read_fragment(os.path.join(folder, filename), ("title", "description", "date"))
+        fmt_date(meta["date"])  # fails early on a bad date
+        if meta.get("product") and meta["product"] not in known:
+            sys.exit(f"articles/{filename}: product '{meta['product']}' tidak ada")
+        words = len(re.sub(r"<[^>]+>", " ", body).split())
+        articles.append({**meta, "slug": slug, "body": body, "minutes": max(1, round(words / 200))})
+    articles.sort(key=lambda a: (a["date"], a["slug"]), reverse=True)
+    return articles
 
 
 def esc(value):
@@ -88,6 +131,9 @@ def page(site, title, description, body, path, theme=None, image=None, active=No
     year = datetime.date.today().year
     # AdSense ownership check by meta tag: keeps the site free of scripts (strict CSP).
     adsense_meta = f'<meta name="google-adsense-account" content="{esc(site["adsense_client"])}">\n' if site.get("adsense_client") else ""
+    nav = (nav_link(home + "/", "Beranda", active == "home") + nav_link(home + "/#produk", "Produk", active == "product")
+           + nav_link(home + "/artikel/", "Artikel", active == "article") + nav_link(home + "/tentang/", "Tentang", active == "tentang")
+           + nav_link(home + "/kontak/", "Kontak", active == "kontak"))
     return f"""<!doctype html>
 <html lang="id">
 <head>
@@ -115,7 +161,7 @@ def page(site, title, description, body, path, theme=None, image=None, active=No
 <header class="top">
   <div class="top-inner">
     <a class="brand" href="{home}/"><img src="/static/logo-mark.png" alt="" width="34" height="34"><span>{esc(site["name"])}</span></a>
-    <nav class="pills" aria-label="Navigasi utama">{nav_link(home + "/", "Beranda", active == "home")}{nav_link(home + "/#produk", "Produk", active == "product")}{nav_link(home + "/privacy/", "Privasi", active == "privacy")}{nav_link(home + "/#kontak", "Kontak", False)}</nav>
+    <nav class="pills" aria-label="Navigasi utama">{nav}</nav>
   </div>
 </header>
 <main id="main">
@@ -124,6 +170,7 @@ def page(site, title, description, body, path, theme=None, image=None, active=No
 <footer class="foot">
   <a class="brand" href="{home}/"><img src="/static/logo-mark.png" alt="" width="28" height="28" loading="lazy"><span>{esc(site["name"])}</span></a>
   <p>&copy; {year} {esc(site["name"])} &middot; <a href="mailto:{esc(site["contact_email"])}">{esc(site["contact_email"])}</a></p>
+  <p class="small"><a href="{home}/tentang/">Tentang</a> &middot; <a href="{home}/kontak/">Kontak</a> &middot; <a href="{home}/artikel/">Artikel</a> &middot; <a href="{home}/privacy/">Privasi</a></p>
   <p class="small">Google Play dan logo Google Play adalah merek dagang Google LLC.</p>
 </footer>
 <!--/email_off-->
@@ -177,7 +224,27 @@ def asset(product, name):
     return url
 
 
-def home(site, products):
+def article_cards(site, articles, products, limit=None):
+    by_slug = {p["slug"]: p for p in products}
+    cards = []
+    for a in articles[:limit]:
+        p = by_slug.get(a.get("product"))
+        icon = asset(p, "icon.png") if p else "/static/logo-mark.png"
+        kicker = f'{esc(p["name"]) if p else esc(site["name"])} <span class="dot">&middot;</span> {esc(fmt_date(a["date"]))}'
+        cards.append(f"""
+  <a class="card{' theme-' + esc(p["slug"]) if p else ''}" href="/artikel/{esc(a["slug"])}/">
+    <img class="icon" src="{esc(icon)}" alt="" width="96" height="96" loading="lazy">
+    <div>
+      <p class="kicker">{kicker}</p>
+      <h3>{esc(a["title"])}</h3>
+      <p>{esc(a["description"])}</p>
+    </div>
+    <span class="arrow" aria-hidden="true">&rarr;</span>
+  </a>""")
+    return "".join(cards)
+
+
+def home(site, products, articles=()):
     cards = []
     for p in products:
         icon = asset(p, "icon.png") if os.path.isfile(os.path.join(ROOT, "products", p["slug"], "assets", "icon.png")) else "/static/logo-mark.png"
@@ -205,6 +272,13 @@ def home(site, products):
   <div class="cards">{''.join(cards)}
   </div>
 </section>
+{f"""<section id="artikel" class="section">
+  <p class="eyebrow">Panduan &amp; catatan</p>
+  <h2>Artikel terbaru</h2>
+  <div class="cards">{article_cards(site, articles, products, 4)}
+  </div>
+  <div class="actions center"><a class="btn ghost" href="/artikel/">Semua artikel</a></div>
+</section>""" if articles else ""}
 <section id="kontak" class="section narrow panel">
   <h2>Kontak</h2>
   <p>Pertanyaan, laporan bug, atau kerja sama, kirim email ke:</p>
@@ -247,7 +321,7 @@ def legal_wrap(site, p, body):
             f'<article class="section narrow legal">{body}</article>')
 
 
-def product_page(site, p, pages=()):
+def product_page(site, p, pages=(), articles=()):
     portrait = p.get("screenshot_orientation") == "portrait"
     width, height = (720, 1280) if portrait else (1280, 720)
     shots = "".join(
@@ -285,6 +359,11 @@ def product_page(site, p, pages=()):
   <ul class="features">{features}</ul>
 </section>
 {shots_html}
+{f"""<section class="section">
+  <p class="eyebrow">Panduan</p>
+  <h2>Artikel tentang {esc(p["name"])}</h2>
+  <div class="cards">{"".join(f'<a class="card" href="{esc(site["base_url"].rstrip("/"))}/artikel/{esc(a["slug"])}/"><div><p class="kicker">{esc(fmt_date(a["date"]))} <span class="dot">&middot;</span> {a["minutes"]} menit baca</p><h3>{esc(a["title"])}</h3><p>{esc(a["description"])}</p></div><span class="arrow" aria-hidden="true">&rarr;</span></a>' for a in articles)}</div>
+</section>""" if articles else ""}
 <section class="section narrow panel">
   <h2>Info aplikasi</h2>
   <dl class="facts">{facts_html}</dl>
@@ -346,6 +425,70 @@ def privacy_index(site, products):
     return page(site, f'Privasi — {site["name"]}', "Kebijakan privasi produk GitgitDev.", body, "/privacy/", active="privacy")
 
 
+def article_page(site, a, products, articles):
+    home_url = site["base_url"].rstrip("/")
+    p = next((x for x in products if x["slug"] == a.get("product")), None)
+    cta = ""
+    if p:
+        cta = f"""
+<aside class="section narrow panel theme-{esc(p["slug"])}">
+  <h2>{esc(p["name"])}</h2>
+  <p>{esc(p["tagline"])}</p>
+  <div class="actions">{play_button(p)}<a class="btn ghost" href="{esc(purl(site, p))}">Halaman {esc(p["name"])}</a></div>
+</aside>"""
+    others = [x for x in articles if x["slug"] != a["slug"]][:3]
+    more = f"""
+<section class="section narrow">
+  <h2>Artikel lainnya</h2>
+  <ul class="article-list">{"".join(f'<li><a href="/artikel/{esc(x["slug"])}/">{esc(x["title"])}</a><span>{esc(fmt_date(x["date"]))}</span></li>' for x in others)}</ul>
+</section>""" if others else ""
+    updated = f' &middot; diperbarui {esc(fmt_date(a["updated"]))}' if a.get("updated") else ""
+    body = f"""
+<nav class="crumbs" aria-label="Breadcrumb"><a href="{home_url}/">Beranda</a><span aria-hidden="true">/</span><a href="{home_url}/artikel/">Artikel</a></nav>
+<article class="section narrow legal article">
+<h1>{esc(a["title"])}</h1>
+<p class="byline">Tim {esc(site["name"])} &middot; {esc(fmt_date(a["date"]))}{updated} &middot; {a["minutes"]} menit baca</p>
+{a["body"].replace("{{contact_email}}", esc(site["contact_email"]))}
+</article>{cta}{more}"""
+    return page(site, f'{a["title"]} — {site["name"]}', a["description"], body, f'/artikel/{a["slug"]}/',
+                p["slug"] if p else None, active="article")
+
+
+def article_index(site, articles, products):
+    body = f"""
+<section class="section">
+  <p class="eyebrow">Panduan &amp; catatan</p>
+  <h1>Artikel</h1>
+  <p class="lead">Panduan bermain, tips memakai aplikasi, dan catatan dari studio {esc(site["name"])}.</p>
+  <div class="cards">{article_cards(site, articles, products)}
+  </div>
+</section>"""
+    return page(site, f'Artikel — {site["name"]}', f'Panduan dan artikel dari {site["name"]}.', body, "/artikel/", active="article")
+
+
+def load_root_pages(site, products):
+    """pages/<name>.html -> /<name>/ (Tentang, Kontak ...); {{contact_email}} and {{products}} are filled in."""
+    folder = os.path.join(ROOT, "pages")
+    out = []
+    taken = {p["slug"] for p in products} | {"artikel", "privacy", "static"}
+    for filename in sorted(os.listdir(folder)) if os.path.isdir(folder) else []:
+        name, ext = os.path.splitext(filename)
+        if ext != ".html":
+            continue
+        if name in taken:
+            sys.exit(f"pages/{filename}: nama '{name}' sudah dipakai")
+        meta, body = read_fragment(os.path.join(folder, filename), ("title", "description"))
+        items = "".join(f'<li><a href="{esc(purl(site, p))}">{esc(p["name"])}</a> &mdash; {esc(p["tagline"])}</li>' for p in products)
+        body = body.replace("{{contact_email}}", email_link(site)).replace("{{products}}", f"<ul>{items}</ul>")
+        out.append((name, meta, body))
+    return out
+
+
+def root_page(site, name, meta, body):
+    wrapped = f'<article class="section narrow legal">\n<h1>{esc(meta["title"])}</h1>\n{body}\n</article>'
+    return page(site, f'{meta["title"]} — {site["name"]}', meta["description"], wrapped, f"/{name}/", active=name)
+
+
 def not_found(site):
     body = """
 <section class="hero"><div class="hero-bg" aria-hidden="true"></div><p class="eyebrow">404</p><h1>Halaman tidak ditemukan</h1><p class="lead">Alamat ini tidak ada.</p><a class="btn" href="/">Ke beranda</a></section>"""
@@ -373,16 +516,29 @@ def main():
         shutil.rmtree(DIST)
     shutil.copytree(os.path.join(ROOT, "static"), os.path.join(DIST, "static"))
     write("static/theme.css", css)
-    write("index.html", home(site, products))
+    articles = load_articles(products)
+    write("index.html", home(site, products, articles))
     write("privacy/index.html", privacy_index(site, products))
     write("404.html", not_found(site))
     urls = ["/", "/privacy/"]
+    lastmod = {}
+    if articles:
+        write("artikel/index.html", article_index(site, articles, products))
+        urls.append("/artikel/")
+        lastmod["/artikel/"] = articles[0]["date"]
+        for a in articles:
+            write(f'artikel/{a["slug"]}/index.html', article_page(site, a, products, articles))
+            urls.append(f'/artikel/{a["slug"]}/')
+            lastmod[f'/artikel/{a["slug"]}/'] = a.get("updated") or a["date"]
+    for name, meta, body in load_root_pages(site, products):
+        write(f"{name}/index.html", root_page(site, name, meta, body))
+        urls.append(f"/{name}/")
     for p in products:
         assets = os.path.join(ROOT, "products", p["slug"], "assets")
         if os.path.isdir(assets):
             shutil.copytree(assets, os.path.join(DIST, p["slug"], "assets"))
         pages = load_pages(site, p)
-        write(f'{p["slug"]}/index.html', product_page(site, p, pages))
+        write(f'{p["slug"]}/index.html', product_page(site, p, pages, [a for a in articles if a.get("product") == p["slug"]]))
         urls.append(purl(site, p))
         if not p.get("privacy_url") and not any(name == "privacy" for name, _, _ in pages):
             write(f'{p["slug"]}/privacy/index.html', privacy_page(site, p))
@@ -402,8 +558,9 @@ def main():
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n")
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           # product subdomains are listed too: the Search Console domain property covers every subdomain
-          + "".join(f"  <url><loc>{esc(u if u.startswith('https://') else base + u)}</loc></url>\n" for u in urls) + "</urlset>\n")
-    print(f"SITE_BUILD_OK {len(products)} produk -> {DIST}")
+          + "".join(f"  <url><loc>{esc(u if u.startswith('https://') else base + u)}</loc>"
+                    + (f"<lastmod>{lastmod[u]}</lastmod>" if u in lastmod else "") + "</url>\n" for u in urls) + "</urlset>\n")
+    print(f"SITE_BUILD_OK {len(products)} produk, {len(articles)} artikel -> {DIST}")
 
 
 if __name__ == "__main__":
