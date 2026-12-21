@@ -231,11 +231,11 @@ a.btn.store:hover::before { opacity: .7; }
 /* translate/scale (not transform) so the reveal does not override the hover lift, which uses transform */
 @keyframes reveal { from { opacity: 0; translate: 0 28px; scale: .98; } to { opacity: 1; translate: none; scale: none; } }
 @supports (animation-timeline: view()) {
-  .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% cover 22%; }
+  .reveal { animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
 }
 
 /* Home hero: floating color orbs, shimmering headline, stats and a scroll hint */
-.home-hero { padding-top: 96px; }
+.home-hero { padding-top: 96px; padding-bottom: 32px; }
 .orb { position: absolute; z-index: 1; border-radius: 50%; filter: blur(70px); opacity: .3; animation: float 16s ease-in-out infinite; }
 .orb-1 { width: 380px; height: 380px; left: 12%; top: 6%; background: var(--accent); }
 .orb-2 { width: 320px; height: 320px; right: 10%; top: 22%; background: var(--accent-2); animation-delay: -5s; animation-duration: 19s; }
@@ -265,7 +265,7 @@ a.btn.store:hover::before { opacity: .7; }
   background: linear-gradient(135deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .stats div { display: flex; flex-direction: column; }
 .stats dt { color: var(--muted); font-size: .85rem; font-weight: 600; }
-.scroll-hint { margin-top: 40px; width: 26px; height: 42px; border: 2px solid var(--line-strong); border-radius: 14px; display: flex; justify-content: center; padding-top: 7px; }
+.scroll-hint { margin-top: 32px; width: 26px; height: 42px; border: 2px solid var(--line-strong); border-radius: 14px; display: flex; justify-content: center; padding-top: 7px; }
 .scroll-hint span { width: 4px; height: 8px; border-radius: 2px; background: var(--accent); animation: wheel 1.8s ease-in-out infinite; }
 .scroll-hint:hover { border-color: var(--accent); }
 @keyframes wheel { 0% { opacity: 0; transform: translateY(-3px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(12px); } }
@@ -304,13 +304,18 @@ a.btn.store:hover::before { opacity: .7; }
 .pcard-art { aspect-ratio: 1024 / 500; overflow: hidden; border-bottom: 1px solid var(--line); background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 30%, var(--surface)), color-mix(in srgb, var(--accent-2) 25%, var(--surface))); }
 .pcard-art img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease, filter .5s ease; filter: saturate(.92); }
 .pcard:hover .pcard-art img, .pcard:focus-visible .pcard-art img { transform: scale(1.06); filter: saturate(1.1); }
-.pcard-body { display: flex; gap: 16px; align-items: flex-start; padding: 20px 22px 8px; }
-.pcard-body .icon { width: 60px; height: 60px; border-radius: 16px; margin-top: -42px; border: 3px solid var(--surface); box-shadow: 0 8px 24px rgba(0, 0, 0, .4); transition: transform .25s ease; }
-.pcard:hover .pcard-body .icon { transform: translateY(-4px) rotate(-4deg); }
-.pcard h3 { margin: 0 0 6px; font-size: 1.25rem; letter-spacing: -.01em; }
 .pcard p { margin: 0; color: var(--muted); font-size: .95rem; }
 .pcard .kicker { color: var(--accent); }
-.pcard-cta { margin: auto 22px 20px; padding-top: 14px; font-weight: 700; font-size: .9rem; color: var(--accent); }
+/* Below the banner: icon beside type and name, then the description full width, all on one left edge.
+   The text wrapper is flattened into the grid (display: contents) so the HTML stays the same. */
+.pcard-body { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 14px; align-items: center; padding: 20px 22px 0; }
+.pcard-body > div { display: contents; }
+.pcard-body .icon { grid-column: 1; grid-row: 1 / span 2; width: 56px; height: 56px; margin: 0; border-radius: 14px; border: 1px solid var(--line); transition: transform .25s ease; }
+.pcard:hover .pcard-body .icon { transform: scale(1.06) rotate(-4deg); }
+.pcard-body .kicker { grid-column: 2; grid-row: 1; align-self: end; margin: 0 0 2px; }
+.pcard h3 { grid-column: 2; grid-row: 2; align-self: start; margin: 0; font-size: 1.25rem; line-height: 1.25; letter-spacing: -.01em; }
+.pcard-body > div > p:last-child { grid-column: 1 / -1; grid-row: 3; margin-top: 14px; line-height: 1.6; }
+.pcard-cta { margin: auto 22px 20px; padding-top: 16px; font-weight: 700; font-size: .9rem; color: var(--accent); }
 .pcard-cta span { display: inline-block; transition: transform .2s ease; }
 .pcard:hover .pcard-cta span { transform: translateX(5px); }
 
