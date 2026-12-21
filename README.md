@@ -1,6 +1,6 @@
-# GitgitDev — situs developer
+# GitgitDev — membangun apa pun dengan AI
 
-Situs statis untuk https://gitgitdev.my.id: halaman depan berisi daftar produk, halaman tiap app/game, kebijakan privasi per produk, dan `app-ads.txt` untuk AdMob. Dipakai sebagai *Website* dan *Privacy policy* di Play Console.
+Situs statis untuk https://gitgitdev.my.id: halaman depan berisi apa yang dibangun GitgitDev dengan AI dan daftar produk, halaman tiap app/game, kebijakan privasi per produk, dan `app-ads.txt` untuk AdMob. Dipakai sebagai *Website* dan *Privacy policy* di Play Console.
 
 Tanpa dependensi: cukup Python 3 standar.
 
@@ -22,11 +22,12 @@ Jangan isi `"subdomain"`: subdomainnya dilayani aplikasinya sendiri, bukan serve
 ## Struktur
 
 ```
-site.json                     nama studio, email kontak, baris app-ads.txt, warna, prinsip kerja (beranda)
+site.json                     nama, tagline, builder_title (sebutan pembuat), capabilities (apa yang dibangun),
+                              email kontak, baris app-ads.txt, warna, prinsip kerja (beranda)
 products/<slug>/product.json  data satu produk (teks, fitur, screenshot, status, privasi)
 products/<slug>/assets/       icon.png (512), feature.webp (1024x500), screenshots/*.webp
-static/                       style.css, logo (logo-mark.png, logo-full.webp), favicon, og-image.jpg
-brand/                        logo asli resolusi penuh (tidak ikut dipublikasikan)
+static/                       style.css, logo (logo.svg, logo-mark.png), favicon, og-image.jpg
+brand/                        sumber logo (gitgitdev-mark.svg/.png); logo lama di brand/v1/ (tidak ikut dipublikasikan)
 build.py                      membuat dist/ dari data di atas
 serve.py                      server statis 127.0.0.1:8796 (www -> domain utama, halaman 404)
 new_product.py                membuat folder produk baru
@@ -65,7 +66,8 @@ Field `privacy`:
 
 Kalau app mengumpulkan data lain (login, analitik, pembelian), tulis kebijakannya secara khusus — jangan andalkan templat: buat `products/<slug>/pages/privacy.html`, yang menggantikan kebijakan dari templat (contoh: `products/valoid/`).
 
-Halaman di `pages/` berupa potongan HTML; baris pertamanya `<!-- title: Judul -->`, dan `{{contact_email}}` diganti email kontak. Selain `privacy`, setiap halaman juga ditautkan dari halaman produk.
+Halaman di `pages/` berupa potongan HTML; baris pertamanya `<!-- title: Judul -->`, dan `{{contact_email}}` diganti email kontak.
+Di `pages/*.html` (Tentang, Kontak) juga tersedia `{{products}}`, `{{capabilities}}`, dan `{{builder_title}}` dari `site.json`. Selain `privacy`, setiap halaman juga ditautkan dari halaman produk.
 
 ## Menjalankan
 

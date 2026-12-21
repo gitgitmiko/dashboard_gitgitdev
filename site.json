@@ -1,7 +1,35 @@
 {
   "name": "GitgitDev",
-  "tagline": "Game dan aplikasi Android buatan Indonesia",
-  "intro": "GitgitDev adalah studio indie asal Indonesia. Kami membuat game dan aplikasi Android yang ringan, rapi, dan menyenangkan dimainkan.",
+  "tagline": "Membangun apa pun dengan AI",
+  "intro": "GitgitDev membangun apa pun dengan bantuan AI: aplikasi dan game Android, alat web, sampai sistem otomasi yang berjalan di server sendiri.",
+  "builder_title": "AI Automation Engineer",
+  "capabilities": [
+    [
+      "Otomasi media sosial",
+      "Konten diposting otomatis ke Instagram, Facebook, dan YouTube Shorts."
+    ],
+    [
+      "CCTV pintar",
+      "Sistem CCTV berbasis Frigate dengan deteksi objek dan berbagai fitur tambahan."
+    ],
+    [
+      "Backup server",
+      "Data di server dicadangkan supaya tetap aman."
+    ],
+    [
+      "Pembuatan file",
+      "File dan dokumen dibuat otomatis sesuai kebutuhan."
+    ],
+    [
+      "Aplikasi & game Android",
+      "Dari ide sampai tayang di Google Play, seperti Dumpling Witch dan Valoid Hub."
+    ],
+    [
+      "Alat web",
+      "Alat gratis yang langsung jalan di browser, seperti Fill & Sign."
+    ]
+  ],
+  "capabilities_note": "Dan masih banyak sistem lain yang berjalan di server sendiri.",
   "principles": [
     [
       "Data seminimal mungkin",

@@ -148,6 +148,7 @@ def page(site, title, description, body, path, theme=None, image=None, active=No
 <meta property="og:url" content="{esc(url)}">
 <meta property="og:type" content="website">
 {og_image}
+<link rel="icon" href="/static/logo.svg" type="image/svg+xml">
 <link rel="icon" href="/static/favicon.ico" sizes="48x48">
 <link rel="icon" href="/static/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/static/apple-touch-icon.png">
@@ -161,7 +162,7 @@ def page(site, title, description, body, path, theme=None, image=None, active=No
 <a class="skip" href="#main">Lewati ke konten</a>
 <header class="top">
   <div class="top-inner">
-    <a class="brand" href="{home}/"><img src="/static/logo-mark.png" alt="" width="34" height="34"><span>{esc(site["name"])}</span></a>
+    <a class="brand" href="{home}/"><img src="/static/logo.svg" alt="" width="34" height="34"><span>{esc(site["name"])}</span></a>
     <nav class="pills" aria-label="Navigasi utama">{nav}</nav>
   </div>
 </header>
@@ -171,8 +172,8 @@ def page(site, title, description, body, path, theme=None, image=None, active=No
 <footer class="foot">
   <div class="foot-grid">
     <div class="foot-about">
-      <a class="brand" href="{home}/"><img src="/static/logo-mark.png" alt="" width="28" height="28" loading="lazy"><span>{esc(site["name"])}</span></a>
-      <p>{esc(site["tagline"])}.</p>
+      <a class="brand" href="{home}/"><img src="/static/logo.svg" alt="" width="28" height="28" loading="lazy"><span>{esc(site["name"])}</span></a>
+      <p>{esc(site["tagline"])}.{f' Dibuat oleh seorang {esc(site["builder_title"])} asal Indonesia.' if site.get("builder_title") else ""}</p>
     </div>
     <nav aria-label="Produk"><h2>Produk</h2><ul>{foot_products}</ul></nav>
     <nav aria-label="Situs"><h2>Situs</h2><ul><li><a href="{home}/tentang/">Tentang</a></li><li><a href="{home}/artikel/">Artikel</a></li><li><a href="{home}/kontak/">Kontak</a></li><li><a href="{home}/privacy/">Privasi</a></li></ul></nav>
@@ -239,7 +240,7 @@ def article_cards(site, articles, products, limit=None):
     cards = []
     for a in articles[:limit]:
         p = by_slug.get(a.get("product"))
-        icon = asset(p, "icon.png") if p else "/static/logo-mark.png"
+        icon = asset(p, "icon.png") if p else "/static/logo.svg"
         kicker = f'{esc(p["name"]) if p else esc(site["name"])} <span class="dot">&middot;</span> {esc(fmt_date(a["date"]))}'
         cards.append(f"""
   <a class="card reveal{' theme-' + esc(p["slug"]) if p else ''}" href="/artikel/{esc(a["slug"])}/">
@@ -259,7 +260,7 @@ def home(site, products, articles=()):
     cards = []
     for p in products:
         has = lambda name: os.path.isfile(os.path.join(ROOT, "products", p["slug"], "assets", name))
-        icon = asset(p, "icon.png") if has("icon.png") else "/static/logo-mark.png"
+        icon = asset(p, "icon.png") if has("icon.png") else "/static/logo.svg"
         art = (f'<div class="pcard-art"><img src="{esc(asset(p, "feature.webp"))}" alt="" width="1024" height="500" loading="lazy"></div>'
                if has("feature.webp") else '<div class="pcard-art empty"></div>')
         cards.append(f"""
@@ -288,6 +289,18 @@ def home(site, products, articles=()):
     principles = "".join(
         f'<li class="reveal"><span class="num">{i:02d}</span><strong>{esc(title)}</strong><span>{esc(text)}</span></li>'
         for i, (title, text) in enumerate(site.get("principles", []), 1))
+    capabilities = "".join(
+        f'<li class="reveal"><span class="num">{i:02d}</span><strong>{esc(title)}</strong><span>{esc(text)}</span></li>'
+        for i, (title, text) in enumerate(site.get("capabilities", []), 1))
+    capabilities_html = f"""
+<section id="layanan" class="section">
+  <div class="section-head reveal">
+    <p class="eyebrow">Apa yang bisa dibangun</p>
+    <h2>Dari aplikasi sampai sistem otomasi</h2>
+  </div>
+  <ul class="features principles capabilities">{capabilities}</ul>
+  {f'<p class="note reveal">{esc(site["capabilities_note"])}</p>' if site.get("capabilities_note") else ""}
+</section>""" if capabilities else ""
     principles_html = f"""
 <section id="cara-kerja" class="section">
   <div class="section-head reveal">
@@ -299,16 +312,18 @@ def home(site, products, articles=()):
     body = f"""
 <section class="hero home-hero">
   <div class="hero-bg" aria-hidden="true"><span class="orb orb-1"></span><span class="orb orb-2"></span><span class="orb orb-3"></span></div>
-  <img class="hero-logo" src="/static/logo-full.webp" alt="{esc(site["name"])}: Indie Game &amp; App Studio" width="1080" height="763">
+  <img class="hero-mark" src="/static/logo.svg" alt="{esc(site["name"])}" width="96" height="96">
+  {f'<p class="eyebrow">{esc(site["builder_title"])} <span class="dot">&middot;</span> Indonesia</p>' if site.get("builder_title") else ""}
   <h1><span class="shine">{esc(site["tagline"])}</span></h1>
   <p class="lead">{esc(site["intro"])}</p>
   <div class="actions center"><a class="btn" href="#produk">Lihat produk</a><a class="btn ghost" href="#kontak">Hubungi kami</a></div>
   <dl class="stats">{stats_html}</dl>
   <a class="scroll-hint" href="#produk" aria-label="Gulir ke produk"><span></span></a>
 </section>
+{capabilities_html}
 <section id="produk" class="section">
   <div class="section-head reveal">
-    <p class="eyebrow">Game &amp; aplikasi</p>
+    <p class="eyebrow">Contoh yang sudah dibangun</p>
     <h2>Produk</h2>
     {filters}
   </div>
@@ -518,7 +533,7 @@ def article_index(site, articles, products):
 
 
 def load_root_pages(site, products):
-    """pages/<name>.html -> /<name>/ (Tentang, Kontak ...); {{contact_email}} and {{products}} are filled in."""
+    """pages/<name>.html -> /<name>/ (Tentang, Kontak ...); {{contact_email}}, {{products}}, {{capabilities}} and {{builder_title}} are filled in."""
     folder = os.path.join(ROOT, "pages")
     out = []
     taken = {p["slug"] for p in products} | {"artikel", "privacy", "static"}
@@ -530,7 +545,9 @@ def load_root_pages(site, products):
             sys.exit(f"pages/{filename}: nama '{name}' sudah dipakai")
         meta, body = read_fragment(os.path.join(folder, filename), ("title", "description"))
         items = "".join(f'<li><a href="{esc(purl(site, p))}">{esc(p["name"])}</a> &mdash; {esc(p["tagline"])}</li>' for p in products)
-        body = body.replace("{{contact_email}}", email_link(site)).replace("{{products}}", f"<ul>{items}</ul>")
+        caps = "".join(f"<li><strong>{esc(t)}:</strong> {esc(x)}</li>" for t, x in site.get("capabilities", []))
+        body = (body.replace("{{contact_email}}", email_link(site)).replace("{{products}}", f"<ul>{items}</ul>")
+                .replace("{{capabilities}}", f"<ul>{caps}</ul>").replace("{{builder_title}}", esc(site.get("builder_title", ""))))
         out.append((name, meta, body))
     return out
 
