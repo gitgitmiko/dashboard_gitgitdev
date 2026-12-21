@@ -31,7 +31,7 @@ brand/                        sumber logo (gitgitdev-mark.svg/.png); logo lama d
 build.py                      membuat dist/ dari data di atas
 serve.py                      server statis 127.0.0.1:8796 (www -> domain utama, halaman 404)
 new_product.py                membuat folder produk baru
-deploy/gitgitdev-site.service unit systemd --user
+deploy/gitgitdev-site.service unit systemd --user (cadangan; situs jalan di Docker)
 ```
 
 URL yang dihasilkan:
@@ -71,14 +71,17 @@ Di `pages/*.html` (Tentang, Kontak) juga tersedia `{{products}}`, `{{capabilitie
 
 ## Menjalankan
 
-Layanan berjalan sebagai `systemd --user` dan membangun ulang situs setiap start:
+Situs berjalan di container Docker (`Dockerfile`, `docker-compose.yml`); `build.py` dijalankan saat build image.
+Setiap merge ke `main` di-deploy otomatis oleh server (`dashboard_gitgit/scripts/auto-deploy.sh`): image diberi tag
+commit (mis. `gitgitdev-site:e7b59f4`), container diganti, dan 5 image terakhir disimpan untuk rollback lewat tab
+Layanan di dashboard. Manual:
 
 ```bash
-cp deploy/gitgitdev-site.service ~/.config/systemd/user/
-systemctl --user daemon-reload
-systemctl --user enable --now gitgitdev-site
-systemctl --user restart gitgitdev-site   # setelah mengubah konten
+TAG=$(git rev-parse --short HEAD) docker compose up -d --build
 ```
+
+Cara lama (`deploy/gitgitdev-site.service`, systemd --user) masih disimpan sebagai cadangan; unitnya dimatikan.
+Untuk kembali: `docker compose down && systemctl --user enable --now gitgitdev-site`.
 
 Tunnel Cloudflare (`~/.cloudflared/config.yml`, layanan `cloudflared-webunime`) meneruskan `gitgitdev.my.id` dan `www.gitgitdev.my.id` ke `http://127.0.0.1:8796`. DNS di Cloudflare: CNAME `@` dan `www` → `<id-tunnel>.cfargotunnel.com` (proxied).
 

@@ -1,0 +1,11 @@
+# Dijalankan deploy otomatis server (dashboard_gitgit/scripts/auto-deploy.sh): TAG = commit yang di-deploy,
+# image versi sebelumnya disimpan untuk rollback dari tab Layanan dashboard.
+services:
+  site:
+    build: .
+    image: gitgitdev-site:${TAG:-latest}
+    container_name: gitgitdev-site
+    ports:
+      - "127.0.0.1:8796:8796"   # tunnel Cloudflare -> 127.0.0.1:8796, sama seperti service systemd lama
+    read_only: true
+    restart: unless-stopped
