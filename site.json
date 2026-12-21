@@ -2,6 +2,24 @@
   "name": "GitgitDev",
   "tagline": "Game dan aplikasi Android buatan Indonesia",
   "intro": "GitgitDev adalah studio indie asal Indonesia. Kami membuat game dan aplikasi Android yang ringan, rapi, dan menyenangkan dimainkan.",
+  "principles": [
+    [
+      "Data seminimal mungkin",
+      "Kami meminta data sesedikit mungkin dan menjelaskan dengan jujur apa yang dikumpulkan di kebijakan privasi tiap produk."
+    ],
+    [
+      "Alat yang tepat",
+      "Teknologi dipilih per produk: Unity untuk Dumpling Witch, Kotlin native untuk Valoid Hub, dan web untuk Fill & Sign."
+    ],
+    [
+      "Gratis dipakai",
+      "Produk kami gratis. Sebagian dibiayai iklan yang kami jaga agar tidak mengganggu permainan atau pekerjaan Anda."
+    ],
+    [
+      "Dirawat sendiri",
+      "Semua produk dirancang, dibuat, dan dirawat sendiri, dari kode sampai gambar di halaman Google Play."
+    ]
+  ],
   "base_url": "https://gitgitdev.my.id",
   "contact_email": "support@gitgitdev.my.id",
   "adsense_client": "ca-pub-6808667639334235",

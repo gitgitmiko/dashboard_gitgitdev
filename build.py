@@ -129,6 +129,7 @@ def page(site, title, description, body, path, theme=None, image=None, active=No
     url = path if path.startswith("https://") else home + path
     og_image = f'<meta property="og:image" content="{esc(site["base_url"].rstrip("/") + (image or "/static/og-image.jpg"))}">'
     year = datetime.date.today().year
+    foot_products = "".join(f'<li><a href="{esc(href)}">{esc(name)}</a></li>' for name, href in site.get("_products", []))
     # AdSense ownership check by meta tag: keeps the site free of scripts (strict CSP).
     adsense_meta = f'<meta name="google-adsense-account" content="{esc(site["adsense_client"])}">\n' if site.get("adsense_client") else ""
     nav = (nav_link(home + "/", "Beranda", active == "home") + nav_link(home + "/#produk", "Produk", active == "product")
@@ -168,10 +169,19 @@ def page(site, title, description, body, path, theme=None, image=None, active=No
 {body}
 </main>
 <footer class="foot">
-  <a class="brand" href="{home}/"><img src="/static/logo-mark.png" alt="" width="28" height="28" loading="lazy"><span>{esc(site["name"])}</span></a>
-  <p>&copy; {year} {esc(site["name"])} &middot; <a href="mailto:{esc(site["contact_email"])}">{esc(site["contact_email"])}</a></p>
-  <p class="small"><a href="{home}/tentang/">Tentang</a> &middot; <a href="{home}/kontak/">Kontak</a> &middot; <a href="{home}/artikel/">Artikel</a> &middot; <a href="{home}/privacy/">Privasi</a></p>
-  <p class="small">Google Play dan logo Google Play adalah merek dagang Google LLC.</p>
+  <div class="foot-grid">
+    <div class="foot-about">
+      <a class="brand" href="{home}/"><img src="/static/logo-mark.png" alt="" width="28" height="28" loading="lazy"><span>{esc(site["name"])}</span></a>
+      <p>{esc(site["tagline"])}.</p>
+    </div>
+    <nav aria-label="Produk"><h2>Produk</h2><ul>{foot_products}</ul></nav>
+    <nav aria-label="Situs"><h2>Situs</h2><ul><li><a href="{home}/tentang/">Tentang</a></li><li><a href="{home}/artikel/">Artikel</a></li><li><a href="{home}/kontak/">Kontak</a></li><li><a href="{home}/privacy/">Privasi</a></li></ul></nav>
+    <div><h2>Kontak</h2><p><a href="mailto:{esc(site["contact_email"])}">{esc(site["contact_email"])}</a></p></div>
+  </div>
+  <div class="foot-bottom">
+    <p>&copy; {year} {esc(site["name"])}</p>
+    <p class="small">Google Play dan logo Google Play adalah merek dagang Google LLC.</p>
+  </div>
 </footer>
 <!--/email_off-->
 </body>
@@ -232,7 +242,7 @@ def article_cards(site, articles, products, limit=None):
         icon = asset(p, "icon.png") if p else "/static/logo-mark.png"
         kicker = f'{esc(p["name"]) if p else esc(site["name"])} <span class="dot">&middot;</span> {esc(fmt_date(a["date"]))}'
         cards.append(f"""
-  <a class="card{' theme-' + esc(p["slug"]) if p else ''}" href="/artikel/{esc(a["slug"])}/">
+  <a class="card reveal{' theme-' + esc(p["slug"]) if p else ''}" href="/artikel/{esc(a["slug"])}/">
     <img class="icon" src="{esc(icon)}" alt="" width="96" height="96" loading="lazy">
     <div>
       <p class="kicker">{kicker}</p>
@@ -245,44 +255,85 @@ def article_cards(site, articles, products, limit=None):
 
 
 def home(site, products, articles=()):
+    kinds = [k for k in KIND_LABEL if any(p["kind"] == k for p in products)]
     cards = []
     for p in products:
-        icon = asset(p, "icon.png") if os.path.isfile(os.path.join(ROOT, "products", p["slug"], "assets", "icon.png")) else "/static/logo-mark.png"
+        has = lambda name: os.path.isfile(os.path.join(ROOT, "products", p["slug"], "assets", name))
+        icon = asset(p, "icon.png") if has("icon.png") else "/static/logo-mark.png"
+        art = (f'<div class="pcard-art"><img src="{esc(asset(p, "feature.webp"))}" alt="" width="1024" height="500" loading="lazy"></div>'
+               if has("feature.webp") else '<div class="pcard-art empty"></div>')
         cards.append(f"""
-  <a class="card theme-{esc(p["slug"])}" href="{esc(purl(site, p))}">
-    <img class="icon" src="{esc(icon)}" alt="" width="96" height="96" loading="lazy">
-    <div>
-      <p class="kicker">{esc(KIND_LABEL.get(p["kind"], p["kind"]))} <span class="dot">&middot;</span> {esc(STATUS_SHORT.get(p["status"], ""))}</p>
-      <h3>{esc(p["name"])}</h3>
-      <p>{esc(p["tagline"])}</p>
-    </div>
-    <span class="arrow" aria-hidden="true">&rarr;</span>
-  </a>""")
+    <a class="pcard reveal theme-{esc(p["slug"])} kind-{esc(p["kind"])}" href="{esc(purl(site, p))}">
+      {art}
+      <div class="pcard-body">
+        <img class="icon" src="{esc(icon)}" alt="" width="96" height="96" loading="lazy">
+        <div>
+          <p class="kicker">{esc(KIND_LABEL.get(p["kind"], p["kind"]))} <span class="dot">&middot;</span> {esc(STATUS_SHORT.get(p["status"], ""))}</p>
+          <h3>{esc(p["name"])}</h3>
+          <p>{esc(p["tagline"])}</p>
+        </div>
+      </div>
+      <span class="pcard-cta">Lihat detail <span aria-hidden="true">&rarr;</span></span>
+    </a>""")
+    # Product filter without scripts (strict CSP): radio buttons + :has() in style.css hide the other kinds.
+    filters = ""
+    if len(kinds) > 1:
+        options = [("all", "Semua", len(products))] + [(k, KIND_LABEL[k], sum(p["kind"] == k for p in products)) for k in kinds]
+        filters = '<div class="filter" role="radiogroup" aria-label="Saring produk">' + "".join(
+            f'<input type="radio" name="jenis" id="f-{k}"{" checked" if k == "all" else ""}>'
+            f'<label for="f-{k}">{esc(label)} <span class="count">{n}</span></label>' for k, label, n in options) + "</div>"
+    on_play = sum(p["status"] == "live" for p in products)
+    stats = [(len(products), "produk"), (on_play, "di Google Play"), (len(articles), "artikel panduan")]
+    stats_html = "".join(f'<div><dt>{esc(label)}</dt><dd>{n}</dd></div>' for n, label in stats if n)
+    principles = "".join(
+        f'<li class="reveal"><span class="num">{i:02d}</span><strong>{esc(title)}</strong><span>{esc(text)}</span></li>'
+        for i, (title, text) in enumerate(site.get("principles", []), 1))
+    principles_html = f"""
+<section id="cara-kerja" class="section">
+  <div class="section-head reveal">
+    <p class="eyebrow">Cara kami bekerja</p>
+    <h2>Prinsip di balik setiap produk</h2>
+  </div>
+  <ul class="features principles">{principles}</ul>
+</section>""" if principles else ""
     body = f"""
-<section class="hero">
-  <div class="hero-bg" aria-hidden="true"></div>
+<section class="hero home-hero">
+  <div class="hero-bg" aria-hidden="true"><span class="orb orb-1"></span><span class="orb orb-2"></span><span class="orb orb-3"></span></div>
   <img class="hero-logo" src="/static/logo-full.webp" alt="{esc(site["name"])}: Indie Game &amp; App Studio" width="1080" height="763">
-  <h1>{esc(site["tagline"])}</h1>
+  <h1><span class="shine">{esc(site["tagline"])}</span></h1>
   <p class="lead">{esc(site["intro"])}</p>
   <div class="actions center"><a class="btn" href="#produk">Lihat produk</a><a class="btn ghost" href="#kontak">Hubungi kami</a></div>
+  <dl class="stats">{stats_html}</dl>
+  <a class="scroll-hint" href="#produk" aria-label="Gulir ke produk"><span></span></a>
 </section>
 <section id="produk" class="section">
-  <p class="eyebrow">Portofolio</p>
-  <h2>Produk</h2>
-  <div class="cards">{''.join(cards)}
+  <div class="section-head reveal">
+    <p class="eyebrow">Game &amp; aplikasi</p>
+    <h2>Produk</h2>
+    {filters}
+  </div>
+  <div class="showcase">{''.join(cards)}
   </div>
 </section>
+{principles_html}
 {f"""<section id="artikel" class="section">
-  <p class="eyebrow">Panduan &amp; catatan</p>
-  <h2>Artikel terbaru</h2>
+  <div class="section-head reveal">
+    <p class="eyebrow">Panduan &amp; catatan</p>
+    <h2>Artikel terbaru</h2>
+  </div>
   <div class="cards">{article_cards(site, articles, products, 4)}
   </div>
   <div class="actions center"><a class="btn ghost" href="/artikel/">Semua artikel</a></div>
 </section>""" if articles else ""}
-<section id="kontak" class="section narrow panel">
-  <h2>Kontak</h2>
-  <p>Pertanyaan, laporan bug, atau kerja sama, kirim email ke:</p>
-  <p class="email">{email_link(site)}</p>
+<section id="kontak" class="section">
+  <div class="cta reveal">
+    <div>
+      <p class="eyebrow">Kontak</p>
+      <h2>Punya pertanyaan, laporan bug, atau tawaran kerja sama?</h2>
+      <p>Kirim email ke {email_link(site)}. Kami membaca setiap email yang masuk.</p>
+    </div>
+    <div class="actions"><a class="btn" href="mailto:{esc(site["contact_email"])}">Kirim email</a><a class="btn ghost" href="/kontak/">Halaman kontak</a></div>
+  </div>
 </section>"""
     return page(site, f'{site["name"]} — {site["tagline"]}', site["intro"], body, "/", active="home")
 
@@ -327,7 +378,7 @@ def product_page(site, p, pages=(), articles=()):
     shots = "".join(
         f'<figure><img src="{esc(asset(p, "screenshots/" + name))}" alt="{esc(caption)}" loading="lazy" width="{width}" height="{height}"><figcaption>{esc(caption)}</figcaption></figure>'
         for name, caption in p.get("screenshots", []))
-    features = "".join(f'<li><span class="num">{i:02d}</span><strong>{esc(title)}</strong><span>{esc(text)}</span></li>'
+    features = "".join(f'<li class="reveal"><span class="num">{i:02d}</span><strong>{esc(title)}</strong><span>{esc(text)}</span></li>'
                        for i, (title, text) in enumerate(p.get("features", []), 1))
     description = "".join(f"<p>{esc(text)}</p>" for text in p.get("description", []))
     feature_img = ""
@@ -508,6 +559,7 @@ def main():
         if not HEX_COLOR.fullmatch(site[key]):
             sys.exit(f"site.json: '{key}' harus warna hex #rrggbb")
     products = load_products()
+    site["_products"] = [(p["name"], purl(site, p) if p.get("subdomain") else site["base_url"].rstrip("/") + purl(site, p)) for p in products]
     css = theme_css(site, products)
     with open(os.path.join(ROOT, "static", "style.css"), "rb") as handle:
         # Cache-busting query for the stylesheets (they are cached for a day).

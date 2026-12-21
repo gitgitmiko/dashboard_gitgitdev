@@ -22,7 +22,7 @@ Jangan isi `"subdomain"`: subdomainnya dilayani aplikasinya sendiri, bukan serve
 ## Struktur
 
 ```
-site.json                     nama studio, email kontak, baris app-ads.txt, warna
+site.json                     nama studio, email kontak, baris app-ads.txt, warna, prinsip kerja (beranda)
 products/<slug>/product.json  data satu produk (teks, fitur, screenshot, status, privasi)
 products/<slug>/assets/       icon.png (512), feature.webp (1024x500), screenshots/*.webp
 static/                       style.css, logo (logo-mark.png, logo-full.webp), favicon, og-image.jpg
@@ -85,5 +85,7 @@ Uji lokal: `python3 build.py && python3 serve.py` lalu buka http://127.0.0.1:879
 ## Keamanan
 
 `serve.py` hanya melayani GET/HEAD untuk host `gitgitdev.my.id` (+ `www`, yang dialihkan), menyembunyikan dotfile kecuali `/.well-known/`, dan mengirim header CSP ketat (tanpa skrip, tanpa inline style, tanpa iframe), HSTS, `X-Frame-Options`, `Permissions-Policy`, dan COOP/CORP.
+
+Interaksi di situs (filter produk, animasi saat menggulir, progress bar di header, efek hover, transisi antarhalaman) dibuat hanya dengan CSS, jadi CSP tetap tanpa skrip. Browser yang belum mendukung `animation-timeline` atau `:has()` tetap menampilkan semua konten, hanya tanpa animasi atau filter.
 
 Karena CSP melarang inline style, jangan pakai `style="..."`, `<style>`, atau `<script>` di `pages/*.html`. Warna produk (`accent`, `accent_2`, wajib `#rrggbb`) dibuat oleh `build.py` menjadi `static/theme.css` sebagai kelas `.theme-<slug>`.
