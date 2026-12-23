@@ -25,6 +25,9 @@ STATUS_LABEL = {"live": "Tersedia di Google Play", "coming_soon": "Segera di Goo
                 "internal": "Alat internal GitgitDev", "web": "Gratis di web"}
 STATUS_SHORT = {"live": "Tersedia", "coming_soon": "Segera hadir", "testing": "Uji coba tertutup", "internal": "Alat internal", "web": "Gratis"}
 HEX_COLOR = re.compile(r"#[0-9a-fA-F]{6}")
+WA_NUMBER = re.compile(r"08\d{8,11}")
+WA_ICON = ('<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" '
+           'stroke-linecap="round" stroke-linejoin="round" d="M3 21l1.6-4.7A8.8 8.8 0 1 1 8 19.6L3 21zM8.5 9.5c.3 3 3 5.7 6 6l1.3-1.5-2-1.2-1 .7a5 5 0 0 1-2.3-2.3l.7-1-1.2-2z"/></svg>')
 MONTHS = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"]
 
 
@@ -114,6 +117,8 @@ def theme_css(site, products):
     for selector, accent, accent_2 in [(":root", site["accent"], site["accent_2"])] + [
             (f'.theme-{p["slug"]}', p.get("accent", site["accent"]), p.get("accent_2", site["accent_2"])) for p in products]:
         rules.append(f"{selector} {{ --accent: {accent}; --accent-2: {accent_2}; --on-accent: {on_color(accent)}; }}")
+    for name, items in (("case", site["cases"]), ("need", site["needs"])):  # tabs(): show only the chosen panel
+        rules += [f"body:has(#{name}-{i}:checked) .{name}:not(.{name}-{i}) {{ display: none; }}" for i in range(len(items))]
     return "\n".join(rules) + "\n"
 
 
@@ -132,7 +137,7 @@ def page(site, title, description, body, path, theme=None, image=None, active=No
     foot_products = "".join(f'<li><a href="{esc(href)}">{esc(name)}</a></li>' for name, href in site.get("_products", []))
     # AdSense ownership check by meta tag: keeps the site free of scripts (strict CSP).
     adsense_meta = f'<meta name="google-adsense-account" content="{esc(site["adsense_client"])}">\n' if site.get("adsense_client") else ""
-    nav = (nav_link(home + "/", "Beranda", active == "home") + nav_link(home + "/#produk", "Produk", active == "product")
+    nav = (nav_link(home + "/", "Beranda", active == "home") + nav_link(home + "/#layanan", "Layanan", False) + nav_link(home + "/#produk", "Produk", active == "product")
            + nav_link(home + "/artikel/", "Artikel", active == "article") + nav_link(home + "/tentang/", "Tentang", active == "tentang")
            + nav_link(home + "/kontak/", "Kontak", active == "kontak"))
     return f"""<!doctype html>
@@ -184,6 +189,7 @@ def page(site, title, description, body, path, theme=None, image=None, active=No
     <p class="small">Google Play dan logo Google Play adalah merek dagang Google LLC.</p>
   </div>
 </footer>
+{wa_button(site, "Chat WhatsApp", "layanan otomasi AI", " wa-float") if active in ("home", "tentang", "kontak") else ""}
 <!--/email_off-->
 </body>
 </html>
@@ -193,6 +199,97 @@ def page(site, title, description, body, path, theme=None, image=None, active=No
 def email_link(site, subject=""):
     query = "?subject=" + urllib.parse.quote(subject) if subject else ""
     return f'<a href="mailto:{esc(site["contact_email"])}{esc(query)}">{esc(site["contact_email"])}</a>'
+
+
+def wa_url(site, ask=""):
+    """wa.me link (62... format) with an optional prefilled message."""
+    return ("https://wa.me/62" + site["whatsapp"][1:]
+            + ("?text=" + urllib.parse.quote(ask_message(site, ask)) if ask else ""))
+
+
+def ask_message(site, ask):
+    return f'Halo {site["name"]}, saya tertarik dengan {ask}. Boleh konsultasi?'
+
+
+def wa_button(site, label, ask, cls=""):
+    return f'<a class="btn wa{cls}" href="{esc(wa_url(site, ask))}" target="_blank" rel="noopener noreferrer">{WA_ICON}<span>{esc(label)}</span></a>'
+
+
+def mail_url(site, ask):
+    return (f'mailto:{site["contact_email"]}?subject=' + urllib.parse.quote(f"Konsultasi: {ask}")
+            + "&body=" + urllib.parse.quote(ask_message(site, ask)))
+
+
+def tabs(name, label, options):
+    """Radio buttons styled as tabs; theme_css() writes the rules that show the matching .{name}-<i> panel (no scripts, strict CSP)."""
+    return f'<div class="{name}-tabs" role="radiogroup" aria-label="{esc(label)}">' + "".join(
+        f'<input type="radio" name="{name}" id="{name}-{i}"{" checked" if i == 0 else ""}><label for="{name}-{i}">{text}</label>'
+        for i, text in enumerate(options)) + "</div>"
+
+
+def cases_section(site):
+    panels = []
+    for i, c in enumerate(site["cases"]):
+        steps = "".join(f'<li><span>{n}</span>{esc(t)}</li>' for n, t in enumerate(c["steps"], 1))
+        results = "".join(f"<div><dt>{esc(label)}</dt><dd>{esc(value)}</dd></div>" for value, label in c["results"])
+        tools = "".join(f"<li>{esc(t)}</li>" for t in c["tools"])
+        media = (f'<a class="case-media" href="{esc(c["link"])}" target="_blank" rel="noopener noreferrer">'
+                 f'<img src="/static/{esc(c["image"])}" alt="{esc(c["image_alt"])}" width="540" height="960" loading="lazy">'
+                 f'<span>{esc(c["link_label"])}</span></a>') if c.get("image") else ""
+        panels.append(f"""
+    <article class="case case-{i}{' has-media' if media else ''}">
+      <div>
+        <h3>{esc(c["title"])}</h3>
+        <p class="case-problem">{esc(c["problem"])}</p>
+        <h4>Alur otomatisnya</h4>
+        <ol class="flow">{steps}</ol>
+        <dl class="results">{results}</dl>
+        <ul class="tools" aria-label="Alat yang dipakai">{tools}</ul>
+        <div class="actions">{wa_button(site, "Saya mau yang seperti ini", c["ask"])}</div>
+      </div>{media}
+    </article>""")
+    options = [f'<strong>{esc(c["tab"])}</strong><small>{esc(c["metric"])}</small>' for c in site["cases"]]
+    return f"""
+<section id="layanan" class="section">
+  <div class="section-head reveal">
+    <p class="eyebrow">Bukti, bukan janji</p>
+    <h2>Sistem yang sudah kami bangun dan jalankan</h2>
+    <p class="note">Pilih satu untuk melihat cara kerjanya.</p>
+  </div>
+  <div class="cases">{tabs("case", "Pilih studi kasus", options)}
+    <div class="case-panels">{''.join(panels)}
+    </div>
+  </div>
+  <p class="note small">{esc(site["cases_note"])}</p>
+</section>"""
+
+
+def contact_section(site):
+    """Need picker: each choice shows a ready-made message with its own WhatsApp and email links."""
+    panels = "".join(f"""
+      <div class="need need-{i}">
+        <p class="bubble">{esc(ask_message(site, ask))}</p>
+        <div class="actions">{wa_button(site, "Kirim lewat WhatsApp", ask)}<a class="btn ghost" href="{esc(mail_url(site, ask))}">Kirim lewat email</a></div>
+      </div>""" for i, (_, ask) in enumerate(site["needs"]))
+    return f"""
+<section id="kontak" class="section">
+  <div class="cta consult reveal">
+    <div>
+      <p class="eyebrow">Konsultasi</p>
+      <h2>Apa yang ingin Anda otomatiskan?</h2>
+      <p>Pilih kebutuhan Anda, pesannya sudah kami siapkan. Tinggal kirim.</p>
+      {tabs("need", "Pilih kebutuhan", [esc(label) for label, _ in site["needs"]])}
+    </div>
+    <div class="need-panels">{panels}
+      <p class="direct">WhatsApp <a href="{esc(wa_url(site))}" target="_blank" rel="noopener noreferrer">{esc(wa_display(site))}</a><br>Email {email_link(site)}</p>
+    </div>
+  </div>
+</section>"""
+
+
+def wa_display(site):
+    n = site["whatsapp"]
+    return f"{n[:4]}-{n[4:8]}-{n[8:]}"
 
 
 def play_button(product):
@@ -283,24 +380,10 @@ def home(site, products, articles=()):
         filters = '<div class="filter" role="radiogroup" aria-label="Saring produk">' + "".join(
             f'<input type="radio" name="jenis" id="f-{k}"{" checked" if k == "all" else ""}>'
             f'<label for="f-{k}">{esc(label)} <span class="count">{n}</span></label>' for k, label, n in options) + "</div>"
-    on_play = sum(p["status"] == "live" for p in products)
-    stats = [(len(products), "produk"), (on_play, "di Google Play"), (len(articles), "artikel panduan")]
-    stats_html = "".join(f'<div><dt>{esc(label)}</dt><dd>{n}</dd></div>' for n, label in stats if n)
+    stats_html = "".join(f'<div><dt>{esc(label)}</dt><dd>{esc(value)}</dd></div>' for value, label in site["stats"])
     principles = "".join(
         f'<li class="reveal"><span class="num">{i:02d}</span><strong>{esc(title)}</strong><span>{esc(text)}</span></li>'
         for i, (title, text) in enumerate(site.get("principles", []), 1))
-    capabilities = "".join(
-        f'<li class="reveal"><span class="num">{i:02d}</span><strong>{esc(title)}</strong><span>{esc(text)}</span></li>'
-        for i, (title, text) in enumerate(site.get("capabilities", []), 1))
-    capabilities_html = f"""
-<section id="layanan" class="section">
-  <div class="section-head reveal">
-    <p class="eyebrow">Apa yang bisa dibangun</p>
-    <h2>Dari aplikasi sampai sistem otomasi</h2>
-  </div>
-  <ul class="features principles capabilities">{capabilities}</ul>
-  {f'<p class="note reveal">{esc(site["capabilities_note"])}</p>' if site.get("capabilities_note") else ""}
-</section>""" if capabilities else ""
     principles_html = f"""
 <section id="cara-kerja" class="section">
   <div class="section-head reveal">
@@ -314,13 +397,13 @@ def home(site, products, articles=()):
   <div class="hero-bg" aria-hidden="true"><span class="orb orb-1"></span><span class="orb orb-2"></span><span class="orb orb-3"></span></div>
   <img class="hero-mark" src="/static/logo.svg" alt="{esc(site["name"])}" width="96" height="96">
   {f'<p class="eyebrow">{esc(site["builder_title"])} <span class="dot">&middot;</span> Indonesia</p>' if site.get("builder_title") else ""}
-  <h1><span class="shine">{esc(site["tagline"])}</span></h1>
-  <p class="lead">{esc(site["intro"])}</p>
-  <div class="actions center"><a class="btn" href="#produk">Lihat produk</a><a class="btn ghost" href="#kontak">Hubungi kami</a></div>
+  <h1><span class="shine">{esc(site["hero_title"])}</span></h1>
+  <p class="lead">{esc(site["hero_lead"])}</p>
+  <div class="actions center">{wa_button(site, "Konsultasi via WhatsApp", "layanan otomasi AI")}<a class="btn ghost" href="#layanan">Lihat hasil kerja</a></div>
   <dl class="stats">{stats_html}</dl>
-  <a class="scroll-hint" href="#produk" aria-label="Gulir ke produk"><span></span></a>
+  <a class="scroll-hint" href="#layanan" aria-label="Gulir ke hasil kerja"><span></span></a>
 </section>
-{capabilities_html}
+{cases_section(site)}
 <section id="produk" class="section">
   <div class="section-head reveal">
     <p class="eyebrow">Contoh yang sudah dibangun</p>
@@ -340,17 +423,8 @@ def home(site, products, articles=()):
   </div>
   <div class="actions center"><a class="btn ghost" href="/artikel/">Semua artikel</a></div>
 </section>""" if articles else ""}
-<section id="kontak" class="section">
-  <div class="cta reveal">
-    <div>
-      <p class="eyebrow">Kontak</p>
-      <h2>Punya pertanyaan, laporan bug, atau tawaran kerja sama?</h2>
-      <p>Kirim email ke {email_link(site)}. Kami membaca setiap email yang masuk.</p>
-    </div>
-    <div class="actions"><a class="btn" href="mailto:{esc(site["contact_email"])}">Kirim email</a><a class="btn ghost" href="/kontak/">Halaman kontak</a></div>
-  </div>
-</section>"""
-    return page(site, f'{site["name"]} — {site["tagline"]}', site["intro"], body, "/", active="home")
+{contact_section(site)}"""
+    return page(site, f'{site["name"]} — {site["home_title"]}', site["hero_lead"], body, "/", active="home")
 
 
 def load_pages(site, p):
@@ -533,7 +607,7 @@ def article_index(site, articles, products):
 
 
 def load_root_pages(site, products):
-    """pages/<name>.html -> /<name>/ (Tentang, Kontak ...); {{contact_email}}, {{products}}, {{capabilities}} and {{builder_title}} are filled in."""
+    """pages/<name>.html -> /<name>/ (Tentang, Kontak ...); {{contact_email}}, {{products}}, {{capabilities}}, {{builder_title}} and {{whatsapp}} are filled in."""
     folder = os.path.join(ROOT, "pages")
     out = []
     taken = {p["slug"] for p in products} | {"artikel", "privacy", "static"}
@@ -547,7 +621,8 @@ def load_root_pages(site, products):
         items = "".join(f'<li><a href="{esc(purl(site, p))}">{esc(p["name"])}</a> &mdash; {esc(p["tagline"])}</li>' for p in products)
         caps = "".join(f"<li><strong>{esc(t)}:</strong> {esc(x)}</li>" for t, x in site.get("capabilities", []))
         body = (body.replace("{{contact_email}}", email_link(site)).replace("{{products}}", f"<ul>{items}</ul>")
-                .replace("{{capabilities}}", f"<ul>{caps}</ul>").replace("{{builder_title}}", esc(site.get("builder_title", ""))))
+                .replace("{{capabilities}}", f"<ul>{caps}</ul>").replace("{{builder_title}}", esc(site.get("builder_title", "")))
+                .replace("{{whatsapp}}", f'<a href="{esc(wa_url(site, "layanan otomasi AI"))}" target="_blank" rel="noopener noreferrer">{esc(wa_display(site))}</a>'))
         out.append((name, meta, body))
     return out
 
@@ -575,6 +650,8 @@ def main():
     for key in ("accent", "accent_2"):
         if not HEX_COLOR.fullmatch(site[key]):
             sys.exit(f"site.json: '{key}' harus warna hex #rrggbb")
+    if not WA_NUMBER.fullmatch(site["whatsapp"]):
+        sys.exit("site.json: 'whatsapp' harus nomor HP Indonesia tanpa spasi, mis. 081234567890")
     products = load_products()
     site["_products"] = [(p["name"], purl(site, p) if p.get("subdomain") else site["base_url"].rstrip("/") + purl(site, p)) for p in products]
     css = theme_css(site, products)

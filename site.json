@@ -1,7 +1,7 @@
 {
   "name": "GitgitDev",
   "tagline": "Membangun apa pun dengan AI",
-  "intro": "GitgitDev membangun apa pun dengan bantuan AI: aplikasi dan game Android, alat web, sampai sistem otomasi yang berjalan di server sendiri.",
+  "intro": "GitgitDev membangun sistem otomasi AI yang berjalan di server sendiri, juga aplikasi Android, game, dan alat web.",
   "builder_title": "AI Automation Engineer",
   "capabilities": [
     [
@@ -29,7 +29,6 @@
       "Alat gratis yang langsung jalan di browser, seperti Fill & Sign."
     ]
   ],
-  "capabilities_note": "Dan masih banyak sistem lain yang berjalan di server sendiri.",
   "principles": [
     [
       "Data seminimal mungkin",
@@ -50,6 +49,228 @@
   ],
   "base_url": "https://gitgitdev.my.id",
   "contact_email": "support@gitgitdev.my.id",
+  "whatsapp": "085156181834",
+  "home_title": "Jasa Otomasi AI dan Pembuatan Aplikasi",
+  "hero_title": "Pekerjaan berulang Anda, dikerjakan otomatis oleh AI",
+  "hero_lead": "Kami membangun sistem AI yang benar-benar berjalan setiap hari: konten, media sosial, pemantauan, sampai aplikasi. Ceritakan pekerjaan yang menyita waktu Anda, kami bantu rancang otomasinya.",
+  "stats": [
+    [
+      "700 rb+",
+      "views YouTube"
+    ],
+    [
+      "1.700+",
+      "posting otomatis"
+    ],
+    [
+      "2",
+      "rilis di Google Play"
+    ]
+  ],
+  "cases_note": "Angka per 23 Desember 2026, dari sistem milik GitgitDev sendiri.",
+  "cases": [
+    {
+      "tab": "Konten video",
+      "metric": "700 rb+ views",
+      "title": "Video YouTube dari ide sampai tayang",
+      "problem": "Membuat video tiap hari menyita waktu: cari ide, tulis naskah, isi suara, edit, lalu upload.",
+      "steps": [
+        "AI riset ide",
+        "Tulis naskah",
+        "Cek fakta",
+        "Suara AI",
+        "Animasi 3D",
+        "Upload",
+        "Baca statistik"
+      ],
+      "results": [
+        [
+          "111",
+          "video dalam 6 minggu"
+        ],
+        [
+          "700 rb+",
+          "total views"
+        ],
+        [
+          "311 rb",
+          "views video teratas"
+        ]
+      ],
+      "tools": [
+        "Claude",
+        "Gemini TTS",
+        "Whisper",
+        "Remotion",
+        "n8n"
+      ],
+      "image": "case-video.webp",
+      "image_alt": "Cuplikan video animasi 3D Andai Kereta tentang sensor perlintasan kereta",
+      "link": "https://www.youtube.com/watch?v=nlkG1QKXMnI",
+      "link_label": "Tonton contohnya (100 rb+ views)",
+      "ask": "otomasi pembuatan konten video"
+    },
+    {
+      "tab": "Media sosial",
+      "metric": "1.700+ posting",
+      "title": "Berita terkini menjadi posting media sosial",
+      "problem": "Akun media sosial harus terus aktif, tetapi mencari bahan dan menulis caption setiap hari melelahkan.",
+      "steps": [
+        "Kumpulkan berita",
+        "Simpan & saring",
+        "AI tulis caption",
+        "Buat gambar",
+        "Posting terjadwal"
+      ],
+      "results": [
+        [
+          "68 rb+",
+          "artikel terkumpul"
+        ],
+        [
+          "67",
+          "sumber data"
+        ],
+        [
+          "1.700+",
+          "posting terbit"
+        ]
+      ],
+      "tools": [
+        "Python",
+        "MySQL",
+        "LLM",
+        "n8n",
+        "Meta API"
+      ],
+      "ask": "otomasi posting media sosial"
+    },
+    {
+      "tab": "CCTV pintar",
+      "metric": "Notifikasi WhatsApp",
+      "title": "CCTV yang memberi tahu saat pagar terbuka",
+      "problem": "CCTV biasa hanya merekam. Anda baru tahu ada kejadian setelah memutar ulang rekamannya.",
+      "steps": [
+        "Kamera merekam",
+        "AI kenali pagar",
+        "Status berubah",
+        "Foto ke WhatsApp"
+      ],
+      "results": [
+        [
+          "1.109",
+          "gambar untuk melatih AI"
+        ],
+        [
+          "24 jam",
+          "rekaman berjalan"
+        ],
+        [
+          "Otomatis",
+          "kamera kembali ke posisi semula"
+        ]
+      ],
+      "tools": [
+        "Frigate",
+        "OpenVINO",
+        "Home Assistant",
+        "MQTT"
+      ],
+      "ask": "CCTV pintar dengan notifikasi WhatsApp"
+    },
+    {
+      "tab": "Dashboard",
+      "metric": "11 repo terpantau",
+      "title": "Satu dashboard untuk semua sistem",
+      "problem": "Makin banyak sistem, makin sulit tahu mana yang bermasalah dan mana yang perlu diperbarui.",
+      "steps": [
+        "Kumpulkan status",
+        "Tampilkan di satu web",
+        "Deteksi versi baru",
+        "Deploy otomatis"
+      ],
+      "results": [
+        [
+          "11",
+          "repo dideploy otomatis"
+        ],
+        [
+          "2 menit",
+          "jeda pengecekan"
+        ],
+        [
+          "Web + Android",
+          "bisa dibuka dari HP"
+        ]
+      ],
+      "tools": [
+        "Node.js",
+        "React",
+        "Docker",
+        "Cloudflare"
+      ],
+      "ask": "dashboard pemantauan"
+    },
+    {
+      "tab": "Foto ke 3D",
+      "metric": "Tanpa GPU NVIDIA",
+      "title": "Foto atau teks menjadi model 3D",
+      "problem": "Membuat model 3D secara manual perlu keahlian khusus dan waktu yang lama.",
+      "steps": [
+        "Foto atau teks",
+        "AI bentuk model",
+        "Tempel tekstur",
+        "Pasang rangka",
+        "Animasi"
+      ],
+      "results": [
+        [
+          "1K/2K",
+          "tekstur"
+        ],
+        [
+          "GLB, OBJ, STL",
+          "format hasil"
+        ],
+        [
+          "9",
+          "animasi siap pakai"
+        ]
+      ],
+      "tools": [
+        "TripoSR",
+        "Blender",
+        "Python"
+      ],
+      "ask": "pembuatan model 3D dengan AI"
+    }
+  ],
+  "needs": [
+    [
+      "Konten video",
+      "otomasi pembuatan konten video"
+    ],
+    [
+      "Media sosial",
+      "otomasi posting media sosial"
+    ],
+    [
+      "CCTV & notifikasi",
+      "CCTV pintar atau notifikasi otomatis ke WhatsApp"
+    ],
+    [
+      "Dashboard & data",
+      "dashboard atau pengumpulan data otomatis"
+    ],
+    [
+      "Aplikasi & web",
+      "pembuatan aplikasi Android atau web"
+    ],
+    [
+      "Lainnya",
+      "otomasi pekerjaan di usaha saya"
+    ]
+  ],
   "adsense_client": "ca-pub-6808667639334235",
   "app_ads_txt": [
     "google.com, pub-6808667639334235, DIRECT, f08c47fec0942fa0"

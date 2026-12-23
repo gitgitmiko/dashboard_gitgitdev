@@ -67,7 +67,9 @@ Field `privacy`:
 Kalau app mengumpulkan data lain (login, analitik, pembelian), tulis kebijakannya secara khusus — jangan andalkan templat: buat `products/<slug>/pages/privacy.html`, yang menggantikan kebijakan dari templat (contoh: `products/valoid/`).
 
 Halaman di `pages/` berupa potongan HTML; baris pertamanya `<!-- title: Judul -->`, dan `{{contact_email}}` diganti email kontak.
-Di `pages/*.html` (Tentang, Kontak) juga tersedia `{{products}}`, `{{capabilities}}`, dan `{{builder_title}}` dari `site.json`. Selain `privacy`, setiap halaman juga ditautkan dari halaman produk.
+Beranda dipakai untuk mencari klien: di `site.json`, `cases` = studi kasus (tab interaktif), `needs` = pilihan kebutuhan dengan pesan WA/email siap kirim, `stats` = angka di hero (diperbarui manual, sesuaikan juga `cases_note`), `whatsapp` = nomor tujuan. Semua interaksi memakai radio + CSS karena CSP melarang skrip.
+
+Di `pages/*.html` (Tentang, Kontak) juga tersedia `{{products}}`, `{{capabilities}}`, `{{whatsapp}}`, dan `{{builder_title}}` dari `site.json`. Selain `privacy`, setiap halaman juga ditautkan dari halaman produk.
 
 ## Menjalankan
 
