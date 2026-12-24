@@ -1,0 +1,73 @@
+{
+  "name": "Centong",
+  "kind": "app",
+  "order": 3,
+  "status": "testing",
+  "package": "id.my.gitgitdev.centong",
+  "play_url": "",
+  "privacy_url": "https://centong.gitgitdev.my.id/privasi.html",
+  "tagline": "Kasir dan buku kas untuk warung makan. Catat penjualan, belanja, dan lihat ke mana uang warung pergi, walau internet mati.",
+  "genre": "Kasir dan buku kas warung makan",
+  "platform": "Android 9+ (web untuk Centong Pro)",
+  "accent": "#8ea2ff",
+  "accent_2": "#ffc857",
+  "description": [
+    "Centong membantu warung makan mencatat penjualan tunai dan QRIS, belanja, dan uang yang diambil untuk pribadi. Untung atau rugi langsung terlihat, dan uang laci bisa dicocokkan setiap tutup warung.",
+    "Versi gratis bisa langsung dipakai tanpa akun. Semua catatannya disimpan di HP itu saja, dan ada iklan di halaman Beranda, Riwayat, dan Laporan.",
+    "Centong Pro adalah langganan bulanan yang menyimpan catatan di server, membuka akses untuk HP karyawan dan web, menyediakan unduhan laporan, dan menghilangkan iklan.",
+    "Centong mencatat pembayaran, tetapi tidak memproses atau menyimpan uang. Saat ini Centong masih dalam tahap uji coba."
+  ],
+  "features": [
+    [
+      "Kasir cepat",
+      "Ketuk menu yang dipesan, pilih tunai atau QRIS, dan kembaliannya dihitung sendiri."
+    ],
+    [
+      "Tetap jalan tanpa internet",
+      "Penjualan tetap tercatat di HP walau koneksi mati."
+    ],
+    [
+      "Aliran uang",
+      "Lihat dari mana uang datang dan ke mana perginya, per hari atau per bulan."
+    ],
+    [
+      "Hitung uang laci",
+      "Cocokkan uang fisik dengan catatan saat tutup, dan selisihnya langsung terlihat."
+    ],
+    [
+      "HP karyawan (Pro)",
+      "Karyawan masuk dengan kode sekali pakai dan hanya bisa memakai kasir."
+    ],
+    [
+      "Laporan Excel dan PDF (Pro)",
+      "Unduh laporan dari HP, atau buka lewat web di laptop."
+    ]
+  ],
+  "screenshots": [
+    [
+      "01.webp",
+      "Ketuk menu, langsung jadi pesanan"
+    ],
+    [
+      "02.webp",
+      "Kembalian dihitung sendiri"
+    ],
+    [
+      "03.webp",
+      "Uang warung hari ini"
+    ],
+    [
+      "04.webp",
+      "Aliran uang dan untung"
+    ],
+    [
+      "05.webp",
+      "Hitung uang laci saat tutup"
+    ],
+    [
+      "06.webp",
+      "Tetap bisa jualan tanpa internet"
+    ]
+  ],
+  "screenshot_orientation": "portrait"
+}
