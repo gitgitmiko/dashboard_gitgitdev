@@ -661,6 +661,8 @@ def main():
     if os.path.isdir(DIST):
         shutil.rmtree(DIST)
     shutil.copytree(os.path.join(ROOT, "static"), os.path.join(DIST, "static"))
+    # browsers and Googlebot ask for /favicon.ico at the root (serve.py maps it for the product subdomains too)
+    shutil.copy(os.path.join(ROOT, "static", "favicon.ico"), os.path.join(DIST, "favicon.ico"))
     write("static/theme.css", css)
     articles = load_articles(products)
     write("index.html", home(site, products, articles))
