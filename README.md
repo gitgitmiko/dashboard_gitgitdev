@@ -17,6 +17,7 @@ zona gitgitdev.my.id. Sekarang: `studio` (GitGit Studio, disembunyikan), `valoid
 
 Alat web publik yang punya situs sendiri (mis. Fill & Sign): `"kind": "tool"`, `"status": "web"`, `"web_url"` (tombol
 "Buka …" di halaman produk) dan `"privacy_url"` (link privasi ke kebijakan situs itu; halaman privasi bawaan tidak dibuat).
+`"status": "pro"` untuk web berbayar (mis. Centong Web).
 Jangan isi `"subdomain"`: subdomainnya dilayani aplikasinya sendiri, bukan server ini.
 
 ## Struktur

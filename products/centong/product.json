@@ -1,5 +1,5 @@
 {
-  "name": "Centong",
+  "name": "Centong Android",
   "kind": "app",
   "order": 3,
   "status": "testing",
@@ -8,7 +8,7 @@
   "privacy_url": "https://centong.gitgitdev.my.id/privasi.html",
   "tagline": "Kasir dan buku kas untuk warung makan. Catat penjualan, belanja, dan lihat ke mana uang warung pergi, walau internet mati.",
   "genre": "Kasir dan buku kas warung makan",
-  "platform": "Android 9+ (web untuk Centong Pro)",
+  "platform": "Android 9+",
   "accent": "#8ea2ff",
   "accent_2": "#ffc857",
   "description": [

@@ -1,0 +1,68 @@
+{
+  "name": "Centong Web",
+  "kind": "tool",
+  "order": 4,
+  "status": "pro",
+  "web_url": "https://centong.gitgitdev.my.id/",
+  "privacy_url": "https://centong.gitgitdev.my.id/privasi.html",
+  "package": "",
+  "play_url": "",
+  "tagline": "Buku kas warung makan di layar besar: lihat untung, aliran uang, dan unduh laporan dari laptop. Bagian dari Centong Pro.",
+  "genre": "Laporan dan pengaturan warung makan",
+  "platform": "Web (HP dan komputer), dengan akun Centong Pro",
+  "accent": "#8ea2ff",
+  "accent_2": "#ffc857",
+  "description": [
+    "Centong Web menampilkan catatan yang sama dengan aplikasi Android Centong. Penjualan yang dicatat dari HP di warung bisa dilihat dari laptop, termasuk yang dicatat karyawan.",
+    "Penjualan dicatat dari aplikasi Android. Lewat web, pemilik mencatat belanja, mencocokkan uang laci, mengatur menu dan karyawan, dan mengunduh laporan.",
+    "Web ini bagian dari Centong Pro, langganan bulanan yang dibeli lewat aplikasi Android. Masuk dengan akun Google yang sama dengan di aplikasi."
+  ],
+  "features": [
+    [
+      "Untung sekali lihat",
+      "Untung atau rugi per hari, minggu, bulan, atau rentang tanggal pilihan Anda."
+    ],
+    [
+      "Aliran uang",
+      "Bagan yang menunjukkan dari mana uang datang dan ke mana perginya."
+    ],
+    [
+      "Unduh Excel dan PDF",
+      "Excel berisi semua catatan, PDF berupa ringkasan satu halaman."
+    ],
+    [
+      "Atur menu",
+      "Tambah menu, harga, dan foto dari laptop. Perubahannya muncul di kasir."
+    ],
+    [
+      "Kelola karyawan",
+      "Beri atau cabut akses kasir untuk HP karyawan."
+    ],
+    [
+      "Tutup kasir",
+      "Hitung uang laci dan cocokkan dengan catatan."
+    ]
+  ],
+  "screenshots": [
+    [
+      "01.webp",
+      "Uang usaha dan untung bulan ini"
+    ],
+    [
+      "02.webp",
+      "Aliran uang masuk dan keluar"
+    ],
+    [
+      "03.webp",
+      "Semua transaksi"
+    ],
+    [
+      "04.webp",
+      "Atur menu dan harga"
+    ],
+    [
+      "05.webp",
+      "Hitung uang laci"
+    ]
+  ]
+}

@@ -22,8 +22,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
 KIND_LABEL = {"game": "Game", "app": "Aplikasi", "tool": "Alat web"}
 STATUS_LABEL = {"live": "Tersedia di Google Play", "coming_soon": "Segera di Google Play", "testing": "Uji coba tertutup",
-                "internal": "Alat internal GitgitDev", "web": "Gratis di web"}
-STATUS_SHORT = {"live": "Tersedia", "coming_soon": "Segera hadir", "testing": "Uji coba tertutup", "internal": "Alat internal", "web": "Gratis"}
+                "internal": "Alat internal GitgitDev", "web": "Gratis di web", "pro": "Untuk pelanggan Pro"}
+STATUS_SHORT = {"live": "Tersedia", "coming_soon": "Segera hadir", "testing": "Uji coba tertutup", "internal": "Alat internal", "web": "Gratis", "pro": "Langganan Pro"}
 HEX_COLOR = re.compile(r"#[0-9a-fA-F]{6}")
 WA_NUMBER = re.compile(r"08\d{8,11}")
 WA_ICON = ('<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" '
