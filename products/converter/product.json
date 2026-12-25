@@ -1,0 +1,59 @@
+{
+  "name": "GitGit Converter",
+  "kind": "tool",
+  "order": 11,
+  "status": "web",
+  "web_url": "https://convert.gitgitdev.my.id/",
+  "privacy_url": "https://convert.gitgitdev.my.id/privasi.html",
+  "package": "",
+  "play_url": "",
+  "tagline": "Ubah Word ke PDF, atau PDF ke Word yang bisa diedit lagi. Gratis, tanpa akun, tanpa instal aplikasi.",
+  "genre": "Konverter dokumen",
+  "platform": "Web (semua browser, HP dan komputer)",
+  "accent": "#5b93f7",
+  "accent_2": "#ff6b57",
+  "description": [
+    "GitGit Converter mengubah dokumen Word menjadi PDF dan sebaliknya. Pilih satu berkas, dan arahnya dikenali sendiri: Word menjadi PDF, PDF menjadi Word.",
+    "Dokumen dikirim ke server lewat sambungan terenkripsi, diproses di memori, lalu dihapus begitu selesai. Tidak ada salinan yang disimpan."
+  ],
+  "features": [
+    [
+      "Word ke PDF",
+      "Mendukung .docx dan .doc, lengkap dengan tabel dan gambarnya."
+    ],
+    [
+      "PDF ke Word",
+      "Teks dan tabel bisa diedit lagi di Word. PDF hasil scan belum didukung."
+    ],
+    [
+      "Arah otomatis",
+      "Tidak perlu memilih mode, cukup masukkan berkasnya."
+    ],
+    [
+      "Langsung dihapus",
+      "Dokumen hanya ada di memori server selama diproses."
+    ],
+    [
+      "Tanpa akun",
+      "Buka, ubah, unduh. Tidak ada pendaftaran."
+    ],
+    [
+      "Di HP dan komputer",
+      "Berjalan di browser, dan berkas bisa diseret langsung ke halaman."
+    ]
+  ],
+  "screenshots": [
+    [
+      "01.webp",
+      "Pilih atau seret berkas"
+    ],
+    [
+      "02.webp",
+      "Word menjadi PDF"
+    ],
+    [
+      "03.webp",
+      "PDF menjadi Word"
+    ]
+  ]
+}
