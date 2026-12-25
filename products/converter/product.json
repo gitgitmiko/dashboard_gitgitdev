@@ -23,7 +23,11 @@
     ],
     [
       "PDF ke Word",
-      "Teks dan tabel bisa diedit lagi di Word. PDF hasil scan belum didukung."
+      "Teks dan tabel bisa diedit lagi di Word."
+    ],
+    [
+      "Baca hasil scan",
+      "PDF hasil scan atau foto dibaca otomatis (OCR), lalu menjadi teks dan tabel Word."
     ],
     [
       "Arah otomatis",
@@ -32,10 +36,6 @@
     [
       "Langsung dihapus",
       "Dokumen hanya ada di memori server selama diproses."
-    ],
-    [
-      "Tanpa akun",
-      "Buka, ubah, unduh. Tidak ada pendaftaran."
     ],
     [
       "Di HP dan komputer",
