@@ -1,5 +1,5 @@
 {
-  "name": "GitGit Converter",
+  "name": "Converter",
   "kind": "tool",
   "order": 11,
   "status": "web",
@@ -13,7 +13,7 @@
   "accent": "#5b93f7",
   "accent_2": "#ff6b57",
   "description": [
-    "GitGit Converter mengubah dokumen Word menjadi PDF dan sebaliknya. Pilih satu berkas, dan arahnya dikenali sendiri: Word menjadi PDF, PDF menjadi Word.",
+    "Converter mengubah dokumen Word menjadi PDF dan sebaliknya. Pilih satu berkas, dan arahnya dikenali sendiri: Word menjadi PDF, PDF menjadi Word.",
     "Dokumen dikirim ke server lewat sambungan terenkripsi, diproses di memori, lalu dihapus begitu selesai. Tidak ada salinan yang disimpan."
   ],
   "features": [
