@@ -2,43 +2,43 @@
   "name": "Lirik Romaji",
   "kind": "app",
   "order": 12,
-  "status": "internal",
+  "status": "extension",
   "package": "",
   "play_url": "",
-  "tagline": "Lirik lagu Jepang, Korea, dan bahasa lain dalam huruf Latin, berjalan mengikuti lagu yang sedang diputar.",
+  "tagline": "Baca lirik lagu Jepang, Korea, dan Mandarin dalam huruf Latin, berjalan mengikuti lagu di YouTube.",
   "genre": "Pendamping musik",
-  "platform": "Android dan ekstensi Chrome",
+  "platform": "Chrome dan browser berbasis Chromium di komputer",
   "accent": "#2dd4bf",
   "accent_2": "#60a5fa",
   "description": [
-    "Lirik Romaji membantu ikut bernyanyi tanpa harus bisa membaca Hangul, kana, atau kanji. Panel kecilnya mengambang di atas pemutar musik dan menyorot baris yang sedang dinyanyikan, dengan aksara asli tetap terlihat di bawahnya.",
-    "Aplikasi Android dan ekstensi Chrome memakai mesin lirik yang sama, jadi perbaikan cukup ditulis sekali. Semuanya berjalan di perangkat pengguna, tanpa server kami.",
-    "Proyek ini dibuat untuk pemakaian sendiri dan ditampilkan sebagai portofolio, jadi belum dibagikan untuk umum. Lagu dan lirik di gambar adalah contoh buatan kami."
+    "Lirik Romaji membantu ikut bernyanyi tanpa harus bisa membaca Hangul, kana, atau kanji. Tempel liriknya, dan panel kecil di YouTube atau YouTube Music menampilkannya dalam huruf Latin, dengan aksara asli tetap terlihat di bawahnya.",
+    "Kamus Jepang dan Mandarin sudah termasuk di dalam ekstensi, jadi lirik diproses di komputer Anda dan tidak dikirim ke mana pun. Ekstensi ini tidak menyediakan lirik; siapkan sendiri lirik yang boleh Anda pakai.",
+    "Versi Android yang mengambang di atas pemutar musik dibuat untuk pemakaian sendiri dan tidak dibagikan. Lagu dan lirik di gambar adalah contoh buatan kami. Tidak berafiliasi dengan YouTube atau Google."
   ],
   "features": [
     [
-      "Berjalan bersama lagu",
-      "Baris yang sedang dinyanyikan disorot dan digulir otomatis."
-    ],
-    [
-      "Korea sesuai bunyinya",
-      "Hangul diubah langsung di perangkat mengikuti cara bacanya, bukan sekadar ejaan hurufnya."
-    ],
-    [
-      "Campuran bahasa",
-      "Bahasa dikenali per bagian baris, jadi lagu Korea, Jepang, dan Inggris sekaligus tetap terbaca."
-    ],
-    [
-      "Tempel lirik sendiri",
-      "Untuk lagu baru yang liriknya belum tersedia di database."
+      "Tempel lirik apa saja",
+      "Teks biasa atau LRC. Lirik LRC langsung berjalan mengikuti lagu."
     ],
     [
       "Timing dengan ketukan",
-      "Ketuk sekali tiap baris mulai dinyanyikan. Hasilnya tersimpan untuk lagu itu."
+      "Klik sekali tiap baris mulai dinyanyikan. Hasilnya tersimpan untuk lagu itu."
     ],
     [
-      "Ringan",
-      "Aplikasi Android-nya kurang dari 100 KB dan tidak memakai akun maupun iklan."
+      "Jepang, Korea, Mandarin",
+      "Hepburn untuk Jepang, sesuai bunyi untuk Korea, dan pinyin bernada untuk Mandarin."
+    ],
+    [
+      "Campuran bahasa",
+      "Hangul, kana, dan Inggris dalam satu lagu dikenali per bagian baris."
+    ],
+    [
+      "Tanpa kirim data",
+      "Tidak ada akun, iklan, atau pelacak, dan tidak ada server."
+    ],
+    [
+      "Sekali atur",
+      "Lirik dan timing tersimpan di browser, jadi muncul lagi saat lagunya diputar ulang."
     ]
   ],
   "screenshots": [
@@ -52,8 +52,9 @@
     ],
     [
       "03.webp",
-      "Mencari atau menempel lirik sendiri"
+      "Panel tempel lirik (tampilan Android)"
     ]
   ],
-  "screenshot_orientation": "portrait"
+  "screenshot_orientation": "portrait",
+  "download": "lirik-romaji-1.0.0.zip"
 }

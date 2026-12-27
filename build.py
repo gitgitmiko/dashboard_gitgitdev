@@ -22,8 +22,8 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(ROOT, "dist")
 KIND_LABEL = {"game": "Game", "app": "Aplikasi", "tool": "Alat web"}
 STATUS_LABEL = {"live": "Tersedia di Google Play", "coming_soon": "Segera di Google Play", "testing": "Uji coba tertutup",
-                "internal": "Alat internal GitgitDev", "web": "Gratis di web", "pro": "Untuk pelanggan Pro"}
-STATUS_SHORT = {"live": "Tersedia", "coming_soon": "Segera hadir", "testing": "Uji coba tertutup", "internal": "Alat internal", "web": "Gratis", "pro": "Langganan Pro"}
+                "internal": "Alat internal GitgitDev", "web": "Gratis di web", "pro": "Untuk pelanggan Pro", "extension": "Gratis untuk Chrome"}
+STATUS_SHORT = {"live": "Tersedia", "coming_soon": "Segera hadir", "testing": "Uji coba tertutup", "internal": "Alat internal", "web": "Gratis", "pro": "Langganan Pro", "extension": "Ekstensi gratis"}
 HEX_COLOR = re.compile(r"#[0-9a-fA-F]{6}")
 WA_NUMBER = re.compile(r"08\d{8,11}")
 WA_ICON = ('<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" '
@@ -297,6 +297,9 @@ def play_button(product):
     if product.get("web_url"):  # public web tool on its own site: button opens it
         return (f'<a class="btn store" href="{esc(product["web_url"])}" rel="noopener">'
                 f'<span><small>{esc(label)}</small>Buka {esc(product["name"])}</span></a>')
+    if product.get("download"):  # file in the product's assets/, served by this site
+        return (f'<a class="btn store" href="{esc(asset(product, product["download"]))}" download="{esc(product["download"])}">'
+                f'<span><small>{esc(label)}</small>Unduh ekstensi</span></a>')
     if product["status"] == "internal":  # own use, not distributed: no store button
         return f'<span class="btn store disabled"><span><small>Tidak dibagikan</small>{esc(label)}</span></span>'
     if product.get("play_url") and product["status"] == "live":
@@ -490,7 +493,7 @@ def product_page(site, p, pages=(), articles=()):
   <p class="eyebrow">{esc(KIND_LABEL.get(p["kind"], p["kind"]))} <span class="dot">&middot;</span> {esc(STATUS_SHORT.get(p["status"], ""))}</p>
   <h1>{esc(p["name"])}</h1>
   <p class="lead">{esc(p["tagline"])}</p>
-  <div class="actions center">{play_button(p)}<a class="btn ghost" href="{esc(privacy_href(site, p))}">Kebijakan privasi</a></div>
+  <div class="actions center">{play_button(p)}{extra_links if p.get("download") else ""}<a class="btn ghost" href="{esc(privacy_href(site, p))}">Kebijakan privasi</a></div>
 </section>
 <section class="section narrow about">{description}</section>
 <section class="section">

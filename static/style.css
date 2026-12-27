@@ -181,7 +181,7 @@ a.btn.store:hover::before { opacity: .7; }
 .legal h2 { font-size: 1.15rem; margin: 36px 0 10px; padding-top: 20px; border-top: 1px solid var(--line); }
 .legal p, .legal li { color: #d6d6dc; }
 .legal li { margin-bottom: 6px; }
-.legal code { font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; font-size: .88em; padding: 2px 6px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--line); }
+.legal code { overflow-wrap: anywhere; font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; font-size: .88em; padding: 2px 6px; border-radius: 6px; background: var(--surface-2); border: 1px solid var(--line); }
 .legal .en { margin-top: 48px; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 .legal .en h1 { font-size: 1.4rem; margin-top: 0; }
 

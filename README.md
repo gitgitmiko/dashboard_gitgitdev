@@ -13,7 +13,11 @@ dengan halaman-halamannya di root (`/`, `/privacy/`, `/terms/`); semua link situ
 tambahkan juga hostname-nya di `~/.cloudflared/config.yml` (ke `127.0.0.1:8796`) dan CNAME `<subdomain>` ke tunnel di
 zona gitgitdev.my.id. Sekarang: `studio` (GitGit Studio, disembunyikan), `valoid`, `dumplingwitch`.
 
-`"status": "internal"` untuk alat pemakaian sendiri yang tidak dibagikan (tanpa tombol Play Store), mis. Lirik Romaji.
+`"status": "internal"` untuk alat pemakaian sendiri yang tidak dibagikan (tanpa tombol Play Store).
+
+`"status": "extension"` dengan `"download": "<berkas di assets/>"` untuk ekstensi browser yang diunduh dari situs ini (mis. Lirik
+Romaji, dibuat dari repo `lirik-romaji` dengan `npm run build:public`). Saat versinya naik: ganti zip-nya, `download`, dan SHA-256
+di `pages/cara-memasang.html`.
 
 Alat web publik yang punya situs sendiri (mis. Fill & Sign): `"kind": "tool"`, `"status": "web"`, `"web_url"` (tombol
 "Buka …" di halaman produk) dan `"privacy_url"` (link privasi ke kebijakan situs itu; halaman privasi bawaan tidak dibuat).
