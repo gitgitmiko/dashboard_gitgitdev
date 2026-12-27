@@ -297,8 +297,8 @@ def play_button(product):
     if product.get("web_url"):  # public web tool on its own site: button opens it
         return (f'<a class="btn store" href="{esc(product["web_url"])}" rel="noopener">'
                 f'<span><small>{esc(label)}</small>Buka {esc(product["name"])}</span></a>')
-    if product["status"] == "internal":  # a web tool, not on Google Play: no store button
-        return f'<span class="btn store disabled"><span><small>Web</small>{esc(label)}</span></span>'
+    if product["status"] == "internal":  # own use, not distributed: no store button
+        return f'<span class="btn store disabled"><span><small>Tidak dibagikan</small>{esc(label)}</span></span>'
     if product.get("play_url") and product["status"] == "live":
         return (f'<a class="btn store" href="{esc(product["play_url"])}" rel="noopener noreferrer">{play_icon()}'
                 f'<span><small>Download di</small>Google Play</span></a>')

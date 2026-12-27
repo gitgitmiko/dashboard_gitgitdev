@@ -13,7 +13,7 @@ dengan halaman-halamannya di root (`/`, `/privacy/`, `/terms/`); semua link situ
 tambahkan juga hostname-nya di `~/.cloudflared/config.yml` (ke `127.0.0.1:8796`) dan CNAME `<subdomain>` ke tunnel di
 zona gitgitdev.my.id. Sekarang: `studio` (GitGit Studio, disembunyikan), `valoid`, `dumplingwitch`.
 
-`"status": "internal"` dengan `"kind": "tool"` untuk alat web yang tidak ada di Google Play (tanpa tombol Play Store).
+`"status": "internal"` untuk alat pemakaian sendiri yang tidak dibagikan (tanpa tombol Play Store), mis. Lirik Romaji.
 
 Alat web publik yang punya situs sendiri (mis. Fill & Sign): `"kind": "tool"`, `"status": "web"`, `"web_url"` (tombol
 "Buka …" di halaman produk) dan `"privacy_url"` (link privasi ke kebijakan situs itu; halaman privasi bawaan tidak dibuat).

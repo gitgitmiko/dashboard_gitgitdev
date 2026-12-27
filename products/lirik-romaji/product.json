@@ -1,0 +1,59 @@
+{
+  "name": "Lirik Romaji",
+  "kind": "app",
+  "order": 12,
+  "status": "internal",
+  "package": "",
+  "play_url": "",
+  "tagline": "Lirik lagu Jepang, Korea, dan bahasa lain dalam huruf Latin, berjalan mengikuti lagu yang sedang diputar.",
+  "genre": "Pendamping musik",
+  "platform": "Android dan ekstensi Chrome",
+  "accent": "#2dd4bf",
+  "accent_2": "#60a5fa",
+  "description": [
+    "Lirik Romaji membantu ikut bernyanyi tanpa harus bisa membaca Hangul, kana, atau kanji. Panel kecilnya mengambang di atas pemutar musik dan menyorot baris yang sedang dinyanyikan, dengan aksara asli tetap terlihat di bawahnya.",
+    "Aplikasi Android dan ekstensi Chrome memakai mesin lirik yang sama, jadi perbaikan cukup ditulis sekali. Semuanya berjalan di perangkat pengguna, tanpa server kami.",
+    "Proyek ini dibuat untuk pemakaian sendiri dan ditampilkan sebagai portofolio, jadi belum dibagikan untuk umum. Lagu dan lirik di gambar adalah contoh buatan kami."
+  ],
+  "features": [
+    [
+      "Berjalan bersama lagu",
+      "Baris yang sedang dinyanyikan disorot dan digulir otomatis."
+    ],
+    [
+      "Korea sesuai bunyinya",
+      "Hangul diubah langsung di perangkat mengikuti cara bacanya, bukan sekadar ejaan hurufnya."
+    ],
+    [
+      "Campuran bahasa",
+      "Bahasa dikenali per bagian baris, jadi lagu Korea, Jepang, dan Inggris sekaligus tetap terbaca."
+    ],
+    [
+      "Tempel lirik sendiri",
+      "Untuk lagu baru yang liriknya belum tersedia di database."
+    ],
+    [
+      "Timing dengan ketukan",
+      "Ketuk sekali tiap baris mulai dinyanyikan. Hasilnya tersimpan untuk lagu itu."
+    ],
+    [
+      "Ringan",
+      "Aplikasi Android-nya kurang dari 100 KB dan tidak memakai akun maupun iklan."
+    ]
+  ],
+  "screenshots": [
+    [
+      "01.webp",
+      "Baris aktif disorot mengikuti lagu"
+    ],
+    [
+      "02.webp",
+      "Memberi timing dengan ketukan"
+    ],
+    [
+      "03.webp",
+      "Mencari atau menempel lirik sendiri"
+    ]
+  ],
+  "screenshot_orientation": "portrait"
+}
