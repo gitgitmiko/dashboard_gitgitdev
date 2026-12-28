@@ -194,6 +194,9 @@ a.btn.store:hover::before { opacity: .7; }
 .article th { color: var(--muted); font-weight: 600; }
 .article .tip { margin: 20px 0; padding: 14px 18px; border-left: 3px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; background: var(--surface); }
 .article .tip p { margin: 0; }
+.article figure { margin: 20px 0; }
+.article figure img { border-radius: 12px; border: 1px solid var(--line); }
+.article figcaption { font-size: .85rem; color: var(--muted); margin-top: 8px; }
 .article-list { list-style: none; padding: 0; }
 .article-list li { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .article-list span { color: var(--muted); font-size: .88rem; white-space: nowrap; }

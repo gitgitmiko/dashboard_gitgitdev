@@ -1,6 +1,7 @@
 <!-- title: Tips Memindai Dokumen dengan HP agar Jelas dan Rapi -->
-<!-- description: Cara memindai surat, KTP, atau formulir dengan kamera HP supaya hasilnya terang, lurus, dan mudah dibaca, lalu menyimpannya sebagai PDF yang ukurannya pas untuk dikirim. -->
+<!-- description: Cara memindai surat, KTP, atau formulir dengan kamera HP supaya hasilnya terang, lurus, dan mudah dibaca, lalu memilih resolusi dan mode warna yang pas. Dengan hasil uji ukuran file dan keterbacaan. -->
 <!-- date: 2026-12-20 -->
+<!-- updated: 2026-12-28 -->
 <!-- product: fill-and-sign -->
 <p>Formulir yang harus diunggah, surat yang diminta dalam bentuk PDF, atau dokumen yang perlu ditandatangani: semuanya sering dimulai dari kertas. Kamera HP sekarang cukup untuk menghasilkan pindaian yang rapi, asal tahu caranya. Foto dokumen yang miring, gelap, atau terpotong bisa membuat pengajuanmu ditolak atau dokumen sulit dibaca.</p>
 
@@ -37,8 +38,49 @@
   <li>Hapus file dari galeri dan folder unduhan jika sudah tidak diperlukan.</li>
 </ul>
 
+<h2>Uji coba: resolusi dan mode warna mana yang pas?</h2>
+<p>Banyak aplikasi pindai menawarkan pilihan resolusi (dpi) dan mode warna tanpa menjelaskan akibatnya. Kami mengujinya dengan satu halaman A4 berisi surat fiktif: teks biasa 11 pt, catatan kaki kecil 7 pt, stempel, dan tanda tangan. Halaman yang sama disimpan sebagai PDF dengan 12 kombinasi, lalu dibaca perangkat lunak pengenal teks (OCR) untuk melihat berapa banyak huruf yang masih terbaca benar.</p>
+<table>
+  <thead><tr><th>Resolusi</th><th>Warna</th><th>Abu-abu</th><th>Hitam putih</th><th>Teks 7 pt terbaca (warna / hitam putih)</th></tr></thead>
+  <tbody>
+    <tr><td>100 dpi</td><td>132 KB</td><td>127 KB</td><td>11 KB</td><td>73% / 70%</td></tr>
+    <tr><td>150 dpi</td><td>300 KB</td><td>289 KB</td><td>16 KB</td><td>98% / 93%</td></tr>
+    <tr><td>200 dpi</td><td>546 KB</td><td>528 KB</td><td>26 KB</td><td>98% / 99%</td></tr>
+    <tr><td>300 dpi</td><td>1.143 KB</td><td>1.104 KB</td><td>43 KB</td><td>99% / 98%</td></tr>
+  </tbody>
+</table>
+<figure><img src="/static/artikel-scan-resolusi.webp" alt="Potongan catatan kaki yang sama pada 100 dpi warna, 150 dpi warna, 200 dpi hitam putih, dan 300 dpi warna" width="1240" height="814" loading="lazy"><figcaption>Catatan kaki 7 pt yang sama, diperbesar. Pada 100 dpi hurufnya mulai kabur.</figcaption></figure>
+<p>Yang kami pelajari dari angka ini:</p>
+<ul>
+  <li><strong>200 dpi hitam putih paling hemat untuk dokumen teks.</strong> Ukurannya sekitar 1/20 dari versi warna, dan teks kecilnya tetap terbaca.</li>
+  <li><strong>Mode abu-abu hampir tidak menghemat ukuran.</strong> Bedanya hanya sekitar 3–4% dari versi warna. Kalau file terlalu besar, turunkan resolusi atau pakai hitam putih.</li>
+  <li><strong>Hindari 100 dpi</strong> kalau ada catatan kaki, nomor referensi, atau tabel kecil.</li>
+  <li><strong>300 dpi jarang perlu</strong> untuk dikirim lewat formulir. Ukurannya dua kali lipat 200 dpi, sementara keterbacaannya hampir sama.</li>
+  <li><strong>Pakai warna kalau warnanya penting,</strong> misalnya stempel merah atau tanda tangan biru. Untuk itu, 150 dpi sudah cukup di uji ini.</li>
+</ul>
+<div class="tip"><p><strong>Batas uji ini:</strong> halamannya dibuat di komputer, lalu diberi bintik, sedikit kabur, dan cahaya tidak merata supaya menyerupai hasil pindai. Ini bukan hasil kamera HP tertentu. Ukuran file dari HP-mu bisa berbeda, tetapi perbandingan antar mode bisa dijadikan patokan.</p></div>
+
 <h2>Gabungkan dan atur ukuran file</h2>
-<p>Dokumen beberapa halaman sebaiknya disimpan sebagai satu PDF, bukan beberapa foto terpisah. Fitur pindai di Google Drive dan iPhone bisa menambahkan halaman berikutnya ke file yang sama. Perhatikan juga batas ukuran file di formulir tujuan, yang sering hanya 1–2 MB. Mode hitam putih menghasilkan file jauh lebih kecil daripada mode warna.</p>
+<p>Dokumen beberapa halaman sebaiknya disimpan sebagai satu PDF, bukan beberapa foto terpisah. Fitur pindai di Google Drive dan iPhone bisa menambahkan halaman berikutnya ke file yang sama. Perhatikan juga batas ukuran file di formulir tujuan, yang sering hanya 1–2 MB. Dengan angka uji di atas, batas 1 MB hanya muat satu halaman berwarna 200 dpi, atau tiga halaman berwarna 150 dpi. Dalam mode hitam putih 200 dpi, puluhan halaman masih muat.</p>
+<p>Kalau file masih terlalu besar, coba urutan ini:</p>
+<ol>
+  <li>Ganti ke mode hitam putih, asal tidak ada warna yang penting.</li>
+  <li>Kalau harus berwarna, turunkan resolusi ke 150 dpi.</li>
+  <li>Buang halaman kosong atau halaman yang tidak diminta.</li>
+  <li>Setelah itu, perbesar hasilnya di layar dan baca bagian dengan huruf paling kecil sebelum dikirim.</li>
+</ol>
+
+<h2>Masalah yang sering muncul</h2>
+<table>
+  <thead><tr><th>Hasilnya</th><th>Penyebab umum</th><th>Perbaikan</th></tr></thead>
+  <tbody>
+    <tr><td>Ada bayangan gelap di satu sisi</td><td>Tangan atau HP menghalangi lampu</td><td>Putar posisi kertas supaya cahaya datang dari samping</td></tr>
+    <tr><td>Tepi kertas tidak terdeteksi</td><td>Warna alas mirip kertas</td><td>Ganti alas gelap, atau atur keempat sudutnya sendiri</td></tr>
+    <tr><td>Tulisan di balik kertas ikut terlihat</td><td>Kertas tipis</td><td>Taruh selembar kertas gelap di bawahnya</td></tr>
+    <tr><td>Stempel atau tanda tangan hilang</td><td>Warnanya pudar dan terhapus mode hitam putih</td><td>Pindai ulang dalam mode warna</td></tr>
+    <tr><td>Huruf kecil kabur</td><td>Resolusi rendah atau kamera belum fokus</td><td>Naikkan ke 200 dpi dan tunggu fokus</td></tr>
+  </tbody>
+</table>
 
 <h2>Perlu ditandatangani?</h2>
 <p>Jika dokumen hasil pindaian perlu ditandatangani, tidak perlu dicetak lagi. Buka PDF-nya di <a href="https://sign.gitgitdev.my.id/">Fill &amp; Sign</a>, gambar tanda tanganmu, tempelkan di tempatnya, lalu unduh hasilnya. File diproses di browser dan tidak diunggah ke server. Langkah lengkapnya ada di artikel <a href="/artikel/cara-tanda-tangan-pdf-di-hp/">cara menandatangani PDF di HP</a>.</p>
@@ -48,6 +90,8 @@
   <li>Pakai fitur pindai dokumen, bukan kamera biasa.</li>
   <li>Cahaya terang, tanpa flash, alas gelap, kertas rata.</li>
   <li>HP sejajar di atas kertas, empat sudut masuk bingkai, fokus tajam.</li>
+  <li>Dokumen teks: 200 dpi hitam putih. Ada stempel atau warna penting: 150 dpi warna.</li>
   <li>Satu PDF untuk dokumen beberapa halaman, ukuran sesuai batas.</li>
+  <li>Baca lagi huruf terkecilnya sebelum dikirim.</li>
   <li>Hati-hati saat membagikan dokumen identitas.</li>
 </ul>
