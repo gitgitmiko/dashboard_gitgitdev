@@ -1,70 +1,91 @@
-<!-- title: Mengatur Inventori dan Menjual Item di Dumpling Witch -->
-<!-- description: Cara memakai inventori Dumpling Witch: memasang dan membandingkan perlengkapan, membaca level item, membersihkan tas dengan Mode jual dan Auto pilih, serta memakai emas untuk upgrade permanen. -->
+<!-- title: Inventori Dumpling Witch: Memilih, Memakai, dan Menjual Item -->
+<!-- description: Stat semua item Dumpling Witch, kapan item lama kalah dari item baru, item Ultra unik, cara menjual, dan berapa emas yang didapat dari satu perjalanan. -->
 <!-- date: 2026-12-20 -->
+<!-- updated: 2026-12-28 -->
 <!-- product: dumpling-witch -->
-<p>Setelah beberapa lantai di Dumpling Witch, tasmu akan cepat penuh dengan staff, topi, baju, celana, dan sepatu. Mengatur inventori dengan baik membuat penyihirmu jauh lebih kuat tanpa harus naik level lebih banyak, dan item yang tidak terpakai bisa diubah menjadi emas untuk upgrade permanen. Berikut cara melakukannya.</p>
+<p>Mengatur inventori adalah cara tercepat menjadi lebih kuat tanpa naik level. Artikel ini memuat stat semua item, cara membandingkannya, dan hitungan emas untuk upgrade permanen.</p>
+<div class="tip"><p><strong>Dari mana angkanya?</strong> Kami yang membuat Dumpling Witch, jadi angka di artikel ini diambil langsung dari aturan game versi 0.44.2 (28 Desember 2026). Angkanya bisa berubah di versi berikutnya.</p></div>
+<div class="shots portrait">
+  <figure><img src="/static/artikel-dw-inventori.webp" alt="Inventori dengan lima slot perlengkapan, tas, dan tombol Mode jual" width="540" height="960" loading="lazy"><figcaption>Inventori dengan lima slot perlengkapan, tas, dan tombol Mode jual</figcaption></figure>
+  <figure><img src="/static/artikel-dw-kota.webp" alt="Warga kota bisa memberi tugas berhadiah item" width="540" height="960" loading="lazy"><figcaption>Warga kota bisa memberi tugas berhadiah item</figcaption></figure>
+</div>
 
-<h2>Cara item didapat</h2>
-<p>Slime biasa kadang menjatuhkan perlengkapan; boss selalu menjatuhkan empat item, salah satunya pasti berrarity Ultra. Item yang jatuh tampil sebagai permata berwarna sesuai rarity dengan ikon item melayang di atasnya. Makin langka, makin tinggi pilar cahayanya, jadi item bagus mudah terlihat dari jauh.</p>
-<p>Jalan ke permata itu untuk mengambilnya. Jika slot perlengkapan yang cocok masih kosong, item langsung terpakai; jika tidak, item masuk tas. Jangan khawatir lupa: item yang masih tertinggal di arena otomatis diambil saat kamu masuk pintu ke lantai berikutnya.</p>
-
-<h2>Membuka inventori</h2>
-<p>Tekan tombol tas di layar. Permainan berhenti sejenak selama inventori terbuka, jadi aman mengatur perlengkapan di tengah lantai yang ramai. Tampilannya terbagi tiga:</p>
+<h2>Dari mana item datang?</h2>
 <ul>
-  <li><strong>Kolom perlengkapan</strong> di kiri: lima slot yang sedang dipakai (staff, topi, baju, celana, sepatu).</li>
-  <li><strong>Grid tas</strong> di kanan: sampai 40 item yang belum dipakai.</li>
-  <li><strong>Panel detail</strong>: stat item yang dipilih, perbandingannya dengan item yang sedang terpasang, serta tombol <em>Pakai/Lepas</em> dan <em>Buang</em>.</li>
+  <li><strong>Slime:</strong> peluang 8% setiap kali dikalahkan. Lantai 1 rata-rata memberi kurang dari satu item, sedangkan lantai 9 sekitar tujuh.</li>
+  <li><strong>Boss:</strong> selalu empat item, salah satunya pasti Ultra.</li>
+  <li><strong>Titipan warga kota:</strong> satu item Rare, atau Legend kalau syarat tambahannya terpenuhi. Levelnya satu tingkat di atas item di lantai sekitarnya.</li>
 </ul>
+<p>Item Ultra dari slime sangat langka: 5% dari 8%, atau sekitar 1 dari 250 slime. Boss adalah sumber Ultra yang jauh lebih pasti. Item yang tertinggal di arena otomatis diambil saat kamu masuk pintu, jadi tidak perlu berlari mengejar semuanya.</p>
 
-<h2>Membandingkan item: lihat angka, bukan hanya warna</h2>
-<p>Kesalahan yang paling sering terjadi adalah memilih item hanya karena warnanya lebih langka. Di Dumpling Witch, kekuatan item juga ditentukan <strong>level item</strong>, yang mengikuti kelompok lantai tempat item itu jatuh:</p>
+<h2>Stat semua item (level 1)</h2>
 <table>
-  <thead><tr><th>Lantai jatuh</th><th>Level item</th><th>Pengali ATK dan HP</th></tr></thead>
+  <thead><tr><th>Slot</th><th>Normal</th><th>Rare</th><th>Legend</th><th>Ultra</th></tr></thead>
   <tbody>
-    <tr><td>1–10</td><td>1</td><td>×1</td></tr>
-    <tr><td>11–20</td><td>2</td><td>×2</td></tr>
-    <tr><td>21–30</td><td>3</td><td>×3</td></tr>
-    <tr><td>…</td><td>…</td><td>…</td></tr>
-    <tr><td>91–100</td><td>10</td><td>×10</td></tr>
+    <tr><td>Staff (ATK)</td><td>+100</td><td>+250</td><td>+500</td><td>+1.000</td></tr>
+    <tr><td>Topi (HP)</td><td>+20</td><td>+50</td><td>+120</td><td>+250</td></tr>
+    <tr><td>Baju (HP, DEF)</td><td>+30, 1%</td><td>+75, 2%</td><td>+180, 3,5%</td><td>+360, 5%</td></tr>
+    <tr><td>Celana (HP)</td><td>+15</td><td>+40</td><td>+100</td><td>+200</td></tr>
+    <tr><td>Sepatu (gerak)</td><td>+2%</td><td>+4%</td><td>+6%</td><td>+9%</td></tr>
   </tbody>
 </table>
-<p>Contohnya, staff Ultra level 1 memberi +1000 ATK, sedangkan staff Legend level 3 memberi +1500 ATK (+500 × 3). Jadi staff ungu dari lantai 25 lebih kuat daripada staff oranye dari lantai 5. Panel detail menunjukkan perbandingan langsung dengan item yang sedang dipakai, jadi selalu periksa di sana sebelum mengganti.</p>
-<p>Untuk baju dan sepatu, levelnya juga menaikkan DEF dan kecepatan gerak, tetapi dengan kenaikan yang lebih kecil per level. Total DEF dari semua sumber dibatasi 75%.</p>
+<p>Level item mengikuti lantai: lantai 1–10 memberi level 1, lantai 11–20 level 2, sampai level 10. ATK dan HP dikalikan levelnya. DEF hanya bertambah 0,25% dan gerak 0,3% per level.</p>
 
-<h2>Prioritas slot</h2>
-<ol>
-  <li><strong>Staff:</strong> paling penting, karena ATK-nya menambah serangan dasar, satu-satunya serangan yang melukai boss (kecuali saat Boss Breaker aktif).</li>
-  <li><strong>Baju:</strong> satu-satunya slot yang memberi HP sekaligus DEF.</li>
-  <li><strong>Topi dan celana:</strong> tambahan HP.</li>
-  <li><strong>Sepatu:</strong> kecepatan gerak, sangat terasa saat menghadapi boss dengan aura dingin atau serangan area yang lebar.</li>
-</ol>
-
-<h2>Membersihkan tas dengan Mode jual</h2>
-<p>Tas yang penuh membuat item baru tidak bisa disimpan. Daripada membuang satu per satu, pakai <strong>Mode jual</strong>:</p>
-<ol>
-  <li>Buka inventori dan tekan <em>Mode jual</em>. Sekarang mengetuk item akan menandainya, bukan memilihnya.</li>
-  <li>Pakai filter <em>rarity</em> dan <em>level</em> untuk menyaring, lalu tekan <em>Auto pilih</em> untuk menandai semua item yang cocok. Misalnya, semua item Normal level 1 yang sudah tidak berguna di lantai 30.</li>
-  <li>Periksa tandanya, lalu tekan <em>Jual</em>. Emas langsung masuk ke simpanan.</li>
-</ol>
+<h2>Kapan item lama harus diganti?</h2>
+<p>Karena ATK dan HP dikalikan level, item berwarna lebih rendah bisa mengalahkan item lama yang lebih langka. Ini titik gantinya untuk staff:</p>
 <table>
-  <thead><tr><th>Rarity</th><th>Harga jual</th></tr></thead>
+  <thead><tr><th>Staff lama</th><th>Dikalahkan oleh Legend</th><th>Dikalahkan oleh Rare</th><th>Dikalahkan oleh Normal</th></tr></thead>
   <tbody>
-    <tr><td>Normal (hijau)</td><td>1 emas</td></tr>
-    <tr><td>Rare (biru)</td><td>3 emas</td></tr>
-    <tr><td>Legend (ungu)</td><td>6 emas</td></tr>
-    <tr><td>Ultra (oranye)</td><td>10 emas</td></tr>
+    <tr><td>Ultra level 1 (+1.000)</td><td>Level 3 (+1.500)</td><td>Level 5 (+1.250)</td><td>Tidak pernah, level 10 baru setara</td></tr>
+    <tr><td>Legend level 1 (+500)</td><td>Level 2 (+1.000)</td><td>Level 3 (+750)</td><td>Level 6 (+600)</td></tr>
   </tbody>
 </table>
-<p>Item yang sedang dipakai tidak pernah ikut terjual, jadi Auto pilih aman digunakan.</p>
+<p>Untuk sepatu, kebalikannya. Kenaikan per level sangat kecil, jadi sepatu Ultra level 1 (9%) tetap lebih baik daripada Legend level 10 (8,7%). <strong>Jangan mengganti sepatu Ultra dengan warna lain.</strong></p>
+<p>Tidak ingin menghitung? Tekan <strong>Pakai terbaik</strong>. Tombol itu memasang item dengan angka tertinggi di setiap slot, dan tidak akan melepas item unik yang sedang kamu pakai.</p>
 
-<h2>Memakai emas</h2>
-<p>Emas dari penjualan item dan dari permainan tersimpan permanen, bahkan jika perjalananmu berakhir dengan kekalahan. Di menu utama, emas dipakai untuk upgrade permanen yang terbawa ke setiap perjalanan berikutnya, misalnya damage dan nyawa. Inilah cara Dumpling Witch membuat setiap percobaan tetap berarti: walau kalah di lantai 40, emas yang terkumpul membuat percobaan berikutnya sedikit lebih mudah.</p>
+<h2>Item Ultra unik</h2>
+<p>Ada lima item yang tidak dijatuhkan boss. Kamu mendapatkannya dari cerita rahasia di beberapa kota. Kami tidak membocorkan caranya di sini, tetapi inilah alasan untuk mencarinya:</p>
+<table>
+  <thead><tr><th>Item</th><th>Efek khusus</th></tr></thead>
+  <tbody>
+    <tr><td>Sepatu Moci</td><td>Dash meninggalkan jejak yang memperlambat slime</td></tr>
+    <tr><td>Jubah Bara Terakhir</td><td>Slime di dekatmu terus terbakar</td></tr>
+    <tr><td>Topi Senyap</td><td>Menahan satu serangan sepenuhnya setiap 12 detik</td></tr>
+    <tr><td>Tongkat Budi</td><td>Bolt ikut melukai slime di sekitar sasaran sebesar 40%</td></tr>
+    <tr><td>Celana Kursi Kosong</td><td>Sekali per lantai, jatuh tidak mengurangi nyawa</td></tr>
+  </tbody>
+</table>
+<p>Petunjuknya: ajak bicara warga lebih dari sekali, dan perhatikan sudut kota yang terlihat biasa saja.</p>
+
+<h2>Membersihkan tas</h2>
+<p>Tas menampung 40 item. Untuk menjual banyak sekaligus:</p>
+<ol>
+  <li>Buka inventori, lalu tekan <strong>Mode jual</strong>. Permainan berhenti selama inventori terbuka.</li>
+  <li>Pilih filter rarity dan level, lalu tekan <strong>Auto pilih</strong>.</li>
+  <li>Periksa tandanya, lalu tekan <strong>Jual</strong>. Item yang sedang dipakai tidak pernah ikut terjual.</li>
+</ol>
+<p>Harganya 1 emas untuk Normal, 3 untuk Rare, 6 untuk Legend, dan 10 untuk Ultra. Level item tidak mengubah harga, jadi tidak ada gunanya menyimpan item tinggi untuk dijual nanti.</p>
+
+<h2>Berapa emas dari satu perjalanan?</h2>
+<p>Saat perjalanan berakhir, kamu mendapat 12 emas ditambah 4 emas per lantai. Menamatkan lantai 100 memberi 440 emas.</p>
+<table>
+  <thead><tr><th>Berakhir di lantai</th><th>Emas</th></tr></thead>
+  <tbody>
+    <tr><td>5</td><td>32</td></tr>
+    <tr><td>10</td><td>52</td></tr>
+    <tr><td>20</td><td>92</td></tr>
+    <tr><td>50</td><td>212</td></tr>
+    <tr><td>100 (menang)</td><td>440</td></tr>
+  </tbody>
+</table>
+<p>Emas dipakai untuk upgrade permanen di menu utama. Peringkat pertama berharga 30 emas, kedua 60, ketiga 90, dan seterusnya. Setiap peringkat memberi <strong>+2 damage, +20 HP, atau +5% kecepatan</strong>.</p>
+<p>Dari ketiganya, <strong>HP paling berharga di awal</strong>. Tambahan 2 damage kecil dibanding 10 damage dari setiap naik level, sedangkan +20 HP adalah 16% dari HP awal yang hanya 125.</p>
 
 <h2>Ringkasan</h2>
 <ul>
-  <li>Bandingkan angka di panel detail; level item sering lebih penting daripada rarity.</li>
-  <li>Utamakan staff, lalu baju.</li>
-  <li>Jual item lama secara rutin dengan Mode jual dan Auto pilih.</li>
-  <li>Belanjakan emas untuk upgrade permanen di menu utama.</li>
+  <li>Bandingkan level dan rarity sekaligus, atau tekan Pakai terbaik.</li>
+  <li>Utamakan staff untuk boss, dan pertahankan sepatu Ultra.</li>
+  <li>Jual item lama kapan saja, karena harganya tidak naik.</li>
+  <li>Belanjakan emas pertama untuk HP.</li>
 </ul>
-<p>Baca juga <a href="/artikel/dumpling-witch-build/">panduan kartu upgrade dan skill</a> untuk melengkapi build-mu.</p>
+<p>Baca juga <a href="/artikel/dumpling-witch-build/">panduan kartu upgrade dan skill</a>.</p>

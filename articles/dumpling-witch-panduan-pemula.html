@@ -1,50 +1,73 @@
 <!-- title: Panduan Pemula Dumpling Witch: Cara Bertahan di Lantai-Lantai Awal -->
-<!-- description: Kontrol, cara menyerang, kuota slime per lantai, nyawa, dan tingkat kesulitan di Dumpling Witch. Panduan untuk pemain yang baru mulai. -->
+<!-- description: Kontrol satu jempol, cara menyerang, enam jenis slime, kuota lantai, kota aman, dan nyawa di Dumpling Witch, dengan angka langsung dari pembuat game. -->
 <!-- date: 2026-12-19 -->
+<!-- updated: 2026-12-28 -->
 <!-- product: dumpling-witch -->
-<p>Dumpling Witch adalah game action roguelite 3D: kamu bermain sebagai penyihir chibi bertopi raksasa yang harus menembus 100 lantai penuh slime. Game ini bisa dimainkan offline dan tanpa akun. Panduan ini menjelaskan hal-hal dasar yang paling sering membuat pemain baru kalah di lantai-lantai awal, dan cara mengatasinya.</p>
+<p>Dumpling Witch adalah game action roguelite 3D: kamu bermain sebagai penyihir bertopi raksasa yang naik 100 lantai penuh slime. Panduan ini menjelaskan hal dasar yang paling sering membuat pemain baru kalah, dan cara mengatasinya.</p>
+<div class="tip"><p><strong>Dari mana angkanya?</strong> Kami yang membuat Dumpling Witch, jadi angka di artikel ini diambil langsung dari aturan game versi 0.44.2 (28 Desember 2026). Angkanya bisa berubah di versi berikutnya.</p></div>
 
 <h2>1. Penyihirmu hanya menembak saat diam</h2>
-<p>Ini aturan terpenting di Dumpling Witch. Serangan dasar, yaitu bolt sihir yang otomatis mengejar musuh terdekat, <strong>hanya keluar ketika kamu berhenti bergerak</strong>. Selama berjalan atau dash, serangan dasar tertahan. Jangkauannya juga tidak jauh, sekitar 4,4 meter, dan batu atau pohon di arena bisa menghalangi tembakan.</p>
-<p>Pola bermain yang aman jadi seperti ini: bergerak untuk menjauh atau mengatur posisi, lalu berhenti sejenak saat slime sudah masuk jangkauan dan tidak ada penghalang di antara kalian. Pemain baru sering terus berlari karena panik, padahal itu justru membuat penyihir berhenti menyerang.</p>
-<div class="tip"><p><strong>Tips:</strong> skill power-up (Cincin Es, Petir Berantai, Nova Api, Misil Arkana) tetap bekerja sambil bergerak. Setelah punya satu atau dua skill, kamu bisa lebih leluasa berlari sambil skill menghabisi slime di sekitarmu.</p></div>
+<p>Ini aturan terpenting. Serangan dasar, yaitu bolt sihir yang mengejar musuh, <strong>hanya keluar saat kamu berhenti bergerak</strong>. Jangkauannya seluruh arena dan sasarannya musuh terdekat, tetapi batu dan pohon menghalangi tembakan. Tanpa kartu upgrade, penyihir menembak sekali tiap 0,55 detik.</p>
+<p>Pola aman: bergerak untuk menghindar, lalu berhenti begitu serangan musuh lewat. Pemain baru sering terus berlari karena panik, padahal itu menghentikan serangannya sendiri. Skill dari kristal tetap bekerja sambil berlari.</p>
 
-<h2>2. Pakai dash untuk menghindar, bukan untuk jalan</h2>
-<p>Tombol dash di kanan bawah membuat penyihir melesat sebentar dan memberi jendela kebal yang singkat. Dash punya cooldown, dan menekan tombolnya berulang kali saat cooldown belum selesai tidak akan mengantre dash berikutnya. Simpan dash untuk keluar dari kepungan atau menghindari serangan boss, jangan dihabiskan untuk sekadar berpindah tempat.</p>
-<p>Untuk menggerakkan penyihir, pakai joystick di kiri bawah. Bawaannya mode <em>Fixed</em> (joystick diam di tempat). Kalau lebih nyaman menyentuh di mana saja di sisi kiri layar, ganti ke mode <em>Free</em> di Pengaturan. Geser jari di sisi kanan layar untuk memutar kamera; arah jalan mengikuti sudut kamera.</p>
+<h2>2. Kontrol satu jempol</h2>
+<ul>
+  <li><strong>Tahan dan geser joystick</strong> di bawah tengah untuk berjalan.</li>
+  <li><strong>Usap joystick dengan cepat</strong> untuk dash ke arah usapan. Dash memberi kebal singkat, dan jedanya 1,25 detik di awal. Cincin di sekeliling joystick menunjukkan kapan dash siap lagi.</li>
+  <li><strong>Geser layar di luar joystick</strong> untuk memutar kamera.</li>
+</ul>
+<p>Simpan dash untuk menghindari serangan. Kalau dihabiskan untuk berpindah tempat, dash belum siap saat kamu terkepung.</p>
+<div class="shots portrait">
+  <figure><img src="/static/artikel-dw-slime.webp" alt="Gerombolan slime di lantai 7, dengan minimap di kiri atas dan joystick di bawah" width="540" height="960" loading="lazy"><figcaption>Gerombolan slime di lantai 7, dengan minimap di kiri atas dan joystick di bawah</figcaption></figure>
+  <figure><img src="/static/artikel-dw-kartu.webp" alt="Pilihan tiga kartu upgrade saat naik level" width="540" height="960" loading="lazy"><figcaption>Pilihan tiga kartu upgrade saat naik level</figcaption></figure>
+  <figure><img src="/static/artikel-dw-kota.webp" alt="Berbicara dengan Bu Embun di kota lantai 25" width="540" height="960" loading="lazy"><figcaption>Berbicara dengan Bu Embun di kota lantai 25</figcaption></figure>
+</div>
 
-<h2>3. Pahami kuota slime per lantai</h2>
-<p>Setiap lantai punya kuota: lantai 1 butuh 10 slime dikalahkan, lantai 2 butuh 20, dan seterusnya, yaitu nomor lantai dikali sepuluh. Progresnya tampil di bagian atas layar, misalnya <code>3 / 10</code>. Setelah kuota terpenuhi, <strong>pintu</strong> muncul, dan panah penunjuk arah akan mengarah ke sana. Lantai baru naik setelah kamu masuk ke pintu itu, jadi tidak ada salahnya menghabiskan beberapa detik untuk mengumpulkan orb EXP dan item yang tertinggal sebelum masuk.</p>
-<p>Ingat juga bahwa slime makin kuat di setiap lantai: damage sentuhannya bertambah dan nyawanya naik sedikit demi sedikit. Karena itu, naik level dan mengambil upgrade di lantai awal sangat penting.</p>
-
-<h2>4. Kenali jenis slime</h2>
+<h2>3. Kenali enam jenis slime</h2>
+<p>Setiap slime punya cara menyerang sendiri. Slime jarak dekat selalu memberi tanda di tanah sebelum melukai, jadi perhatikan lantai, bukan hanya slimenya.</p>
 <table>
-  <thead><tr><th>Jenis</th><th>Ciri</th><th>Cara menghadapi</th></tr></thead>
+  <thead><tr><th>Slime</th><th>Serangan</th><th>HP lantai 1</th><th>Cara menghadapi</th></tr></thead>
   <tbody>
-    <tr><td>Biasa</td><td>Pelan, nyawa sedang</td><td>Target utama untuk mengumpulkan EXP</td></tr>
-    <tr><td>Cepat</td><td>Kecil dan laju, nyawa rendah</td><td>Habisi dulu sebelum mengerumuni</td></tr>
-    <tr><td>Tank</td><td>Besar, lambat, nyawa tinggi</td><td>Jaga jarak; menjatuhkan 2 orb EXP</td></tr>
-    <tr><td>Jarak jauh</td><td>Menjaga jarak dan menembak</td><td>Bersembunyi di balik batu atau pohon; tembakannya juga terhalang</td></tr>
+    <tr><td>Hijau</td><td>Melompat ke tempatmu berdiri</td><td>20</td><td>Geser sedikit saat ia merunduk</td></tr>
+    <tr><td>Cyan</td><td>Menyeruduk lurus mengikuti jalur di tanah</td><td>12</td><td>Keluar ke samping, jangan mundur searah jalurnya</td></tr>
+    <tr><td>Ungu batu</td><td>Hantaman melingkar</td><td>54</td><td>Jaga jarak; ia paling lambat dan memberi EXP terbanyak</td></tr>
+    <tr><td>Biru</td><td>Menembak air yang memperlambat</td><td>15</td><td>Berlindung di balik batu, atau habisi lebih dulu</td></tr>
+    <tr><td>Merah</td><td>Menembak bola api, meninggalkan bara</td><td>15</td><td>Jangan berdiri di bekas baranya</td></tr>
+    <tr><td>Kuning</td><td>Mendekat lalu meledak</td><td>14</td><td>Tembak dari jauh atau dash menjauh saat ia membengkak</td></tr>
   </tbody>
 </table>
+<p>Setiap naik lantai, HP slime bertambah 10% dari HP dasarnya dan serangannya makin sakit. Slime hijau yang memberi sekitar 6 damage di lantai 1 menjadi 24 di lantai 25 dan 43 di lantai 50. HP awal penyihir hanya 125 dan tidak naik saat naik level, jadi tambahan HP harus dicari dari item dan kartu Vitality.</p>
 
-<h2>5. Naik level berarti memilih upgrade</h2>
-<p>Orb EXP dari slime mengisi bar EXP. Setiap naik level, serangan dasarmu otomatis bertambah 10, lalu permainan berhenti sejenak dan menawarkan tiga kartu upgrade. Setiap kartu punya warna rarity: hijau (Normal), biru (Rare), ungu (Legend), dan oranye (Ultra). Makin langka, makin besar bonusnya. Pembahasan lengkap soal memilih kartu ada di artikel <a href="/artikel/dumpling-witch-build/">menyusun build di Dumpling Witch</a>.</p>
-<p>Setiap beberapa level, sebuah <strong>kristal skill</strong> jatuh di arena: setiap 5 level di Easy, 10 level di Normal, dan 20 level di Hard. Sentuh kristalnya untuk mendapat skill baru atau menaikkan level skill yang sudah dimiliki, sampai level 10.</p>
+<h2>4. Kuota lantai, kota, dan boss</h2>
+<ul>
+  <li><strong>Lantai biasa</strong> butuh nomor lantai × 10 slime: lantai 1 butuh 10, lantai 9 butuh 90. Setelah kuota terpenuhi, pintu muncul.</li>
+  <li><strong>Lantai 5, 15, 25, dan seterusnya</strong> adalah kota aman tanpa musuh. Bicaralah dengan pemimpin kota yang bertanda seru emas: ia memberi <strong>HP penuh dan +2 level</strong> di setiap perjalanan.</li>
+  <li><strong>Lantai 10, 20, 30, dan seterusnya</strong> adalah lantai boss.</li>
+</ul>
+<p>Di kota juga ada satu warga bertanda seru biru yang menitipkan tugas. Hadiahnya item Rare, atau Legend kalau syarat tambahannya terpenuhi. Beberapa rahasia lain tidak diberi tanda, jadi coba ajak bicara warga lebih dari sekali.</p>
 
-<h2>6. Tiga nyawa, dan pilihan untuk lanjut</h2>
-<p>Penyihir punya tiga nyawa dalam satu perjalanan, tampil sebagai hati merah di bawah level. Saat HP habis, satu nyawa terpakai: penyihir bangkit dengan HP penuh dan kebal selama sekitar 2,5 detik. Manfaatkan waktu kebal itu untuk keluar dari kepungan.</p>
-<p>Jika nyawa terakhir habis, kamu punya lima detik untuk memilih: <strong>Game Baru</strong> (mulai lagi dari lantai 1, emas yang terkumpul tetap tersimpan) atau <strong>Lanjutkan</strong> (menonton iklan, lalu bangkit dengan HP penuh dan tiga nyawa baru tanpa kehilangan lantai, level, maupun item). Keluar di tengah permainan juga aman: progres tersimpan dan bisa dilanjutkan dari menu.</p>
+<h2>5. Seberapa kuat seharusnya di lantai 10?</h2>
+<p>Kami menghitung perkiraan level dari jumlah slime dan EXP di tiap lantai, tanpa kartu EXP, dengan semua kota dikunjungi:</p>
+<table>
+  <thead><tr><th>Sampai di lantai</th><th>Total slime dikalahkan</th><th>Perkiraan level</th></tr></thead>
+  <tbody>
+    <tr><td>10</td><td>400</td><td>30</td></tr>
+    <tr><td>20</td><td>1.600</td><td>60</td></tr>
+    <tr><td>30</td><td>3.600</td><td>91</td></tr>
+    <tr><td>50</td><td>10.000</td><td>151</td></tr>
+    <tr><td>100</td><td>40.000</td><td>303</td></tr>
+  </tbody>
+</table>
+<p>Jadi patokan mudahnya: <strong>levelmu kira-kira tiga kali nomor lantai</strong>. Kalau jauh di bawah itu, kemungkinan banyak slime kuning yang meledak sendiri sebelum sempat kamu kalahkan, atau ada kota yang pemimpinnya belum diajak bicara.</p>
 
-<h2>7. Pilih tingkat kesulitan yang pas</h2>
-<p>Di menu utama ada pilihan Easy, Normal, dan Hard. Bawaannya Normal. Easy dan Normal tidak sekadar mengurangi damage musuh, tetapi juga menambah HP awal penyihir, memperbesar bonus kartu upgrade, menaikkan peluang item jatuh, dan menambah EXP. Kalau sering kalah sebelum boss pertama di lantai 10, coba Easy dulu untuk mengenal pola permainan. Pilihan kesulitan berlaku untuk perjalanan baru; perjalanan yang sedang disimpan tetap memakai kesulitan saat dimulai.</p>
+<h2>6. Tiga nyawa</h2>
+<p>Kamu punya tiga nyawa per perjalanan. Saat HP habis, penyihir jatuh 1,8 detik, bangkit dengan HP penuh, lalu kebal selama 3 detik. Pakai waktu itu untuk keluar dari kepungan. Kalau nyawa terakhir habis, ada lima detik untuk memilih <strong>Game Baru</strong> atau <strong>Lanjutkan</strong> dengan menonton iklan, tanpa kehilangan lantai, level, dan item.</p>
 
 <h2>Ringkasan</h2>
 <ul>
-  <li>Berhenti bergerak supaya penyihir menembak; bergerak untuk menghindar.</li>
-  <li>Simpan dash untuk keadaan darurat.</li>
-  <li>Kuota lantai = nomor lantai × 10; masuk pintu untuk naik.</li>
-  <li>Utamakan slime cepat dan jarak jauh; gunakan penghalang terhadap penembak.</li>
-  <li>Ambil kristal skill secepatnya, karena skill bekerja sambil bergerak.</li>
+  <li>Berhenti untuk menembak, bergerak untuk menghindar.</li>
+  <li>Baca tanda di tanah, dan simpan dash untuk keadaan darurat.</li>
+  <li>Selalu bicara dengan pemimpin kota untuk +2 level.</li>
+  <li>Cari HP dari item sejak awal, karena naik level tidak menambah HP.</li>
 </ul>
 <p>Siap menghadapi boss pertama? Baca <a href="/artikel/dumpling-witch-boss/">panduan 10 boss Dumpling Witch</a>.</p>
