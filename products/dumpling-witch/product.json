@@ -15,33 +15,35 @@
     "Jadilah penyihir chibi bertopi raksasa dan hancurkan gelombang slime di arena 3D yang terus berubah. Setiap lantai butuh lebih banyak slime untuk dikalahkan, dan setiap 10 lantai boss jelly dumpling raksasa menunggu."
   ],
   "features": [
-    ["100 lantai", "Masuk portal untuk naik lantai; cuaca dan siang/malam berganti, bioma berganti tiap 10 lantai."],
-    ["10 boss dumpling", "Di bawah 30% HP boss mengamuk (ENRAGE) dengan skill elemen. Lantai 100: Royal Dumpling pelangi."],
+    ["100 lantai", "Masuk pintu untuk naik lantai; cuaca dan siang/malam berganti, bioma berganti tiap 10 lantai."],
+    ["Cerita utama", "Cari ingatan si penyihir yang hilang, dari pembuka bergambar sampai lantai 100."],
+    ["10 kota dan side quest", "Istirahat di kota aman, bantu warganya, dan temukan quest rahasia berhadiah item unik."],
+    ["10 boss dumpling", "Setiap boss punya jurus sendiri, dan mengamuk (ENRAGE) saat HP-nya di bawah 30%."],
     ["Skill sihir", "Cincin Es, Nova Api, Petir Berantai, dan Misil Arkana, naik sampai Lv 10."],
     ["Kartu upgrade", "Pilih 1 dari 3 setiap naik level: damage, critical, lifesteal, pertahanan, dan lainnya."],
     ["Item & inventori", "Staff, topi, baju, celana, sepatu dengan rarity Normal, Rare, Legend, Ultra."],
-    ["3 nyawa", "Nyawa habis? Lanjutkan perjalanan atau mulai petualangan baru."],
-    ["Kontrol satu jari", "Joystick, dash, dan geser layar untuk memutar kamera."],
-    ["Offline", "Main tanpa akun dan tanpa internet (iklan opsional butuh internet)."]
+    ["Satu jempol", "Layar potret: joystick untuk jalan, usap untuk dash, geser layar untuk memutar kamera."],
+    ["Tanpa akun", "Langsung main, progres tersimpan di HP. Butuh internet untuk memuat iklan di lantai boss dan saat power-up muncul."]
   ],
+  "screenshot_orientation": "portrait",
   "screenshots": [
-    ["01.webp", "Menu utama dengan trofi boss"],
-    ["02.webp", "Boss mengamuk (ENRAGE)"],
-    ["03.webp", "Nova Api melawan gerombolan slime"],
-    ["04.webp", "Pilih kartu upgrade setiap naik level"],
-    ["05.webp", "Bar HP boss dumpling"],
-    ["06.webp", "Inventori item Normal sampai Ultra"],
-    ["07.webp", "Cincin Es mengelilingi penyihir"],
-    ["08.webp", "Arena berubah sesuai lantai terjauh"]
+    ["01.webp", "Menu utama dengan boss yang sudah dikalahkan"],
+    ["02.webp", "Nova Api melawan gerombolan slime"],
+    ["03.webp", "Melawan Crystal Dumpling di lantai 90"],
+    ["04.webp", "Pembuka cerita Topi yang Lupa"],
+    ["05.webp", "Bicara dengan Bu Embun di kota lantai 25"],
+    ["06.webp", "Adegan boss dumpling dikalahkan"],
+    ["07.webp", "Inventori dengan item Ultra unik"],
+    ["08.webp", "Pilih kartu upgrade setiap naik level"]
   ],
   "privacy": {
-    "effective": "22 Oktober 2026",
+    "effective": "28 Desember 2026",
     "account": false,
     "local_save": "Progres permainan (emas, upgrade, pengaturan, dan run yang sedang berjalan)",
     "local_save_en": "Game progress (gold, upgrades, settings and the current run)",
     "ads_admob": true,
-    "ads_moment": "saat pemain memilih <em>Lanjutkan</em> setelah nyawa habis",
-    "ads_moment_en": "when the player chooses <em>Continue</em> after running out of lives",
+    "ads_moment": "saat pemain memilih <em>Lanjutkan</em> setelah nyawa habis, saat masuk lantai boss, dan saat power-up muncul",
+    "ads_moment_en": "when the player chooses <em>Continue</em> after running out of lives, on entering a boss floor, and when a power-up appears",
     "min_age": 13
   }
 }
