@@ -1,0 +1,55 @@
+<!-- title: Studi Kasus: Channel YouTube Shorts yang Berjalan Otomatis dari Ide sampai Upload -->
+<!-- description: Cara kerja sistem yang membuat dan mengunggah YouTube Shorts channel Andai Kereta setiap hari: riset ide, naskah, cek fakta, suara AI, animasi 3D, upload lewat n8n, dan statistik yang kembali dipakai untuk memilih ide. Dengan angka nyata dan pelajaran yang didapat. -->
+<!-- date: 2026-12-28 -->
+<!-- product: -->
+<p>Membuat satu video pendek setiap hari terdengar sederhana sampai kamu mencobanya. Harus ada ide yang menarik, naskah yang faktanya benar, suara, visual, editing, judul, lalu upload di jam yang tepat. Kalau semuanya dikerjakan tangan, satu video bisa menghabiskan berjam-jam, dan konsistensi biasanya runtuh di minggu kedua.</p>
+<p>Artikel ini menceritakan sistem yang kami bangun untuk channel YouTube <strong>Andai Kereta</strong>, channel Shorts berbahasa Indonesia tentang perkeretaapian: bagaimana palang perlintasan tahu kereta datang, bagaimana kereta berbelok tanpa setir, dan pertanyaan "andai" lain seputar rel. Hampir semua langkahnya berjalan sendiri setiap hari.</p>
+
+<h2>Masalah yang ingin dipecahkan</h2>
+<ul>
+  <li><strong>Waktu.</strong> Riset, menulis, mengisi suara, dan mengedit setiap hari tidak realistis dikerjakan satu orang di samping pekerjaan lain.</li>
+  <li><strong>Akurasi.</strong> Konten teknis tentang kereta mudah salah. Video yang keliru merusak kepercayaan penonton.</li>
+  <li><strong>Visual yang tidak berulang.</strong> Penonton dan YouTube cepat mengenali video yang memakai animasi sama berulang-ulang; rasanya seperti unggahan ulang.</li>
+  <li><strong>Belajar dari data.</strong> Ide berikutnya seharusnya dipilih berdasarkan video mana yang benar-benar ditonton, bukan tebakan.</li>
+</ul>
+
+<h2>Alur kerjanya, dari malam sampai sore</h2>
+<p>Sistem ini berjalan di satu server dengan jadwal harian. Saat artikel ini ditulis, channel mengunggah dua Shorts per hari.</p>
+<ol>
+  <li><strong>Pukul 19.00, memilih ide besok.</strong> AI (Claude) membaca katalog animasi yang sudah ada, semua judul yang pernah dibuat, dan statistik video channel sendiri, lalu memutuskan ide untuk hari berikutnya. Untuk video cerita, AI menulis naskah lengkap dan pemeriksaan kedua mengecek fakta serta aturan formatnya.</li>
+  <li><strong>Pukul 22.00, membangun animasi baru.</strong> Untuk mekanisme kereta yang belum pernah dibuat, AI menulis adegan 3D baru dalam kode (Remotion) di salinan proyek yang terpisah dari folder produksi. Sistem lalu memeriksa hasilnya: hanya file yang boleh diubah yang berubah, kode lolos pemeriksaan tipe, gambar contoh tidak gelap atau kosong, dan animasi lama masih bisa dirender.</li>
+  <li><strong>Pukul 06.00 dan 14.00, produksi.</strong> AI menulis naskah pendek mengikuti ketukan animasi, lalu pemeriksaan kedua mengecek faktanya. Narasi dibacakan Gemini TTS dalam satu kali rekam, Whisper mencatat waktu setiap kata agar teks dan gerakan pas, lalu video dirender, volumenya diratakan, dan frame-nya diperiksa.</li>
+  <li><strong>Pukul 12.00 dan 18.00, upload.</strong> Alur kerja n8n mengecek apakah ada video yang siap, mengunggahnya ke YouTube, memasang thumbnail, lalu menandai video itu sudah tayang atau gagal.</li>
+  <li><strong>Setiap pagi, membaca statistik.</strong> Alur n8n lain mengambil data YouTube Analytics per video (views, durasi tonton, retensi) dan menyimpannya. Data ini yang dibaca AI pukul 19.00 untuk memilih ide berikutnya.</li>
+</ol>
+<p>Ada satu tambahan kecil: setiap jam, sistem menulis teks untuk Facebook, TikTok, dan Threads dari judul dan deskripsi video, tanpa menambah fakta baru, supaya video bisa dibagikan ulang di platform lain.</p>
+
+<h2>Alat yang dipakai</h2>
+<ul>
+  <li><strong>Claude</strong> untuk memilih ide, menulis naskah, membangun adegan 3D, dan memeriksa hasil.</li>
+  <li><strong>Gemini TTS</strong> untuk suara narator, dengan cadangan suara lain saat kuota habis.</li>
+  <li><strong>Whisper</strong> untuk mencatat waktu setiap kata narasi.</li>
+  <li><strong>Remotion</strong> untuk animasi 3D dan rendering video dari kode.</li>
+  <li><strong>n8n</strong> untuk jadwal upload dan pengambilan statistik dari YouTube.</li>
+</ul>
+
+<h2>Hasilnya dalam angka</h2>
+<p>Menurut data YouTube Analytics yang dicatat sistem per 28 Desember 2026:</p>
+<ul>
+  <li><strong>117 video</strong> diunggah antara 14 November dan 26 Desember 2026.</li>
+  <li><strong>737.353 views</strong> total, dan 416 subscriber baru.</li>
+  <li>Video teratas, <a href="https://www.youtube.com/watch?v=WXomxtQugXg">"Kereta Nggak Punya Setir, Terus Gimana Beloknya?"</a>, ditonton <strong>314.904 kali</strong>. Rata-rata penonton menonton 106% durasinya, artinya banyak yang memutarnya lebih dari sekali.</li>
+  <li>Hasilnya tidak merata: 7 video menembus 10.000 views, sementara 11 video masih di bawah 1.000. Pola seperti ini wajar untuk Shorts, dan karena itulah data per video dipakai untuk memilih ide berikutnya.</li>
+</ul>
+
+<h2>Pelajaran yang kami dapat</h2>
+<ul>
+  <li><strong>AI perlu pemeriksa yang terpisah.</strong> Pemeriksaan otomatis awal hanya melihat satu gambar per adegan. Suatu kali sebuah roda gerobak tampak rebah dan berputar mundur, tetapi lolos karena gambarnya tidak gelap atau kosong. Sejak itu, AI kedua yang tidak ikut membangun menonton potongan frame dari video contoh, dan masalah serius dikembalikan untuk diperbaiki sebelum dipakai.</li>
+  <li><strong>Jadwal harus memperhitungkan batas pemakaian.</strong> Saat pembangunan adegan cerita berjalan di malam yang sama dengan riset ide, batas pemakaian Claude tercapai dan video jatuh ke adegan cadangan. Pembangunan adegan dipindah ke pagi, dan kegagalan karena batas pemakaian dicoba ulang nanti.</li>
+  <li><strong>Jangan pakai ulang animasi yang sama.</strong> Satu set animasi hanya dipakai untuk satu video. Video yang terlihat sama dengan sebelumnya terasa seperti unggahan ulang.</li>
+  <li><strong>Gagal dengan aman.</strong> Kalau satu tahap gagal, misalnya thumbnail atau satu klip, video tetap jalan dengan versi yang lebih sederhana. Kalau tahap penting gagal, slot hari itu dilewati, bukan diisi video yang rusak.</li>
+  <li><strong>Format boleh berubah, alurnya tetap.</strong> Format channel ini sudah beberapa kali berganti, dari "cara kerja mekanisme" menjadi "andai" sekitar 25 detik, ditambah format cerita. Karena setiap tahap terpisah, mengganti format cukup mengubah bagian ide dan naskah, sementara suara, render, upload, dan statistik tetap sama.</li>
+</ul>
+
+<h2>Bisa diterapkan di bidang lain?</h2>
+<p>Polanya sama untuk banyak jenis konten: jadwal tetap, AI menulis, AI lain memeriksa, kode merender, otomasi mengunggah, dan statistik kembali menjadi bahan keputusan. Yang membedakan hanya sumber fakta dan gaya visualnya. Kalau kamu ingin membangun sistem serupa untuk bisnismu, lihat contoh lain dan cara menghubungi kami di <a href="/">beranda</a>.</p>
